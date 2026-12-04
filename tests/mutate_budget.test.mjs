@@ -151,7 +151,8 @@ test('TMPDIR is a run-specific folder, shared with the tool, and gone after a cl
   const cases = [
     ['exit 0', 'go', 'gremlins.json', {}, {}],
     ['exit 1', 'py', 'mutmut3-results.txt', { MUTATE_STUB_EXIT: '1', MUTATE_STUB_VERSION: 'mutmut, version 3.2.0' }, {}],
-    ['capped', 'go', 'gremlins.json', { MUTATE_STUB_SLEEP: '30' }, { cap_seconds: 1 }],
+    // 4 s, not 1: under load the cap must not run out before the tool starts (the stub sleeps 30 s, so still capped)
+    ['capped', 'go', 'gremlins.json', { MUTATE_STUB_SLEEP: '30' }, { cap_seconds: 4 }],
   ];
   for (const [name, kind, report, extra, mutation] of cases) {
     const p = await rig(kind, { report, extra: { MUTATE_STUB_TMPWRITE: '1', ...extra } });
@@ -226,11 +227,13 @@ test('time spent waiting for the machine lock does not count against the cap', a
     writeFileSync(report, JSON.stringify({ go_module: 'example.com/p', mutants_total: 2, files: [{ file_name: 'a.go', mutations: [
       { line: 3, column: 2, type: 'ARITHMETIC_BASE', status: 'LIVED' }, { line: 4, column: 2, type: 'ARITHMETIC_BASE', status: 'KILLED' }] }] }));
     p.env.MUTATE_STUB_REPORT = report;
-    await cfg(p.dir, () => ({ mutation: { cap_seconds: 2 } }));
+    // Hold 10 s, cap 6 s: the wait outlasts the cap, so the run is capped if and only if the wait counts; the
+    // margins absorb a slow start under load (2026-12-04: load avg 26 made a 3 s hold give a 0.3 s wait).
+    await cfg(p.dir, () => ({ mutation: { cap_seconds: 6 } }));
     const src = `import { acquireMachineLock } from ${JSON.stringify(LOCK)};
 const l = acquireMachineLock({ project: 'other', command: 'held', onWait() {} });
 console.log('held');
-setTimeout(() => { l.release(); process.exit(0); }, 3000);`;
+setTimeout(() => { l.release(); process.exit(0); }, 10000);`;
     const holder = spawn(process.execPath, ['--input-type=module', '-e', src], { env: { ...p.env, ASTRO_HEAVY_LOCK: '' }, stdio: ['ignore', 'pipe', 'inherit'] });
     const exited = new Promise((res) => holder.on('exit', res)); // before the synchronous wait: the loop is blocked while it runs
     await new Promise((res) => holder.stdout.once('data', res));
