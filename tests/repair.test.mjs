@@ -2,7 +2,7 @@
 // reads a flag file OUTSIDE the repo, so a run is countable.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -37,7 +37,9 @@ test('a passing re-check moves the fix to verified on attempt 1 and leaves the t
   const { findFix } = await import('../lib/fixes.mjs');
   const p = await project();
   const r = await repairFix(p.dir, p.a.id);
-  assert.deepEqual(r, { id: p.a.id, attempt: 1, limit: 2, passed: true, exhausted: false });
+  const { log, ...rest } = r;
+  assert.deepEqual(rest, { id: p.a.id, attempt: 1, limit: 2, passed: true, exhausted: false });
+  assert.match(log, /\.astrocode\/\.local\/repairs\/.*-1\.log$/);
   assert.equal(findFix(p.dir, p.a.id).status, 'verified');
   assert.equal(sh(p.dir, 'status', '--porcelain').stdout.trim(), '');
   assert.match(sh(p.dir, 'log', '-1', '--format=%s').stdout, /^chore\(fullcheck\): repair .* attempt 1 — fixed/);
@@ -84,4 +86,18 @@ test('repairReport lists the verified fix as fixed and the stuck one as open wit
   assert.equal(rep.open[0].id, p.b.id);
   assert.equal(rep.open[0].attempts, 2);
   assert.equal(rep.open[0].limit, 2);
+});
+
+test('a re-check that writes more than 1 MB still passes, and its output lands in the log, not a pipe', async () => {
+  const { repairFix } = await import('../lib/repair.mjs');
+  const { addFix, findFix } = await import('../lib/fixes.mjs');
+  const p = await project();
+  // 4 MB on stdout and stderr: spawnSync's default 1 MB pipe buffer killed this command and read as a failure.
+  const big = await addFix(p.dir, { title: 'big', fullcheckFrom: { milestone: 3, phase: null, criterion: null, test: null, command: `node -e "const s='x'.repeat(1023)+'\\n';for(let i=0;i<4096;i++){process.stdout.write(s);process.stderr.write(s)}"`, tip: 'abc' } });
+  sh(p.dir, 'add', '-A'); sh(p.dir, 'commit', '-qm', 'big');
+  const r = await repairFix(p.dir, big.id);
+  assert.equal(r.passed, true, 'a passing command is fixed whatever it prints');
+  assert.equal(findFix(p.dir, big.id).status, 'verified');
+  assert.ok(statSync(r.log).size >= 8 * 1024 * 1024, 'both streams are in the log');
+  assert.equal(sh(p.dir, 'status', '--porcelain').stdout.trim(), '', 'the log is ignored');
 });

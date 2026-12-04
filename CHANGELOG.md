@@ -2,6 +2,10 @@
 
 Release notes in full live on the [GitHub releases page](https://github.com/uublive/astro-code/releases).
 
+## v0.61.2
+
+- Fix: `ac milestone repair` no longer reads a long, passing re-check as "still failing". It ran the fix's re-check through a piped 1 MB buffer, so a full suite that prints more (astrobot's gate, about 54k lines) was killed after about 11 minutes. The output now goes to `.astrocode/.local/repairs/<fix>-<attempt>.log`, and a failing attempt names its log
+
 ## v0.61.1
 
 - Kits: any number of `kit.json` artifacts may carry the `email_attachment` tag (it was at most one); Halo 0.8.3 attaches each by its literal path. Each tagged path must be literal (no glob, no placeholder such as `{month}`, `<x>` or `$X`) and no two may share a path (`validate_manifest.py` M-02, `kit_test` R-12). Kits carry their own `tools/`, so take the new copies to use it

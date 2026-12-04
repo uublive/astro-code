@@ -128,8 +128,10 @@ test('C8: the wait for the lock does not count against a mutation cap, through t
   const report = join(M.dir, 'six.json');
   writeFileSync(report, JSON.stringify({ go_module: 'example.com/p', mutants_total: 6, files: [{ file_name: 'a.go', mutations: ['LIVED', 'LIVED', 'KILLED', 'LIVED', 'KILLED', 'LIVED'].map((s, i) => ({ line: 3 + i, column: 2, type: 'ARITHMETIC_BASE', status: s })) }] }));
   const env = restrictedEnv([join(M.dir, 'stubbin')], { ASTRO_HEAVY_DIR: heavy, MUTATE_STUB_REPORT: report });
-  assert.equal(run(M.dir, env, ['config', 'set', 'mutation.cap_seconds', '2']).status, 0);
-  const a = bg(A.dir, heavyEnv(heavy), ['suite', 'run', '--command', cmd('a', 3000), '--json']);
+  // Hold 10 s, cap 6 s: the wait (~7 s even on a loaded machine) is longer than the cap, so the run is capped
+  // if and only if the wait counts. The margins absorb a slow start under load (2026-12-04: load avg 26).
+  assert.equal(run(M.dir, env, ['config', 'set', 'mutation.cap_seconds', '6']).status, 0);
+  const a = bg(A.dir, heavyEnv(heavy), ['suite', 'run', '--command', cmd('a', 10000), '--json']);
   assert.ok(await until(() => existsSync(join(out, 'a.start'))));
   const b = bg(M.dir, env, ['mutate', '1', '--json']);
   assert.equal(await b.exited, 0, b.out.stderr);

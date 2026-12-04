@@ -2279,7 +2279,7 @@ async function main() {
           try { out = await repairFix(r, pos[1]); } catch (e) { die(e.message); }
           if (flags.json) json(out);
           else if (out.exhausted) console.log(`• exhausted ${out.id} — ${out.limit}/${out.limit} attempts used, a human takes it from here`);
-          else console.log(out.passed ? `✓ fixed ${out.id} (attempt ${out.attempt}/${out.limit})` : `• still failing ${out.id} (attempt ${out.attempt}/${out.limit})`);
+          else console.log(out.passed ? `✓ fixed ${out.id} (attempt ${out.attempt}/${out.limit})` : `• still failing ${out.id} (attempt ${out.attempt}/${out.limit}) — output in ${out.log}`);
         } else {
           const rep = repairReport(r, { milestone: milestonePhases(r).milestone });
           if (flags.json) json(rep);
