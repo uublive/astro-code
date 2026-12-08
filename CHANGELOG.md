@@ -2,6 +2,10 @@
 
 Release notes in full live on the [GitHub releases page](https://github.com/uublive/astro-code/releases).
 
+## v0.62.1
+
+- Fleet: Astro Fleet is moving to `world.astrolize.com`. A client whose `~/.astro/fleet.json` points to `fleet.astrolize.com` is moved to `world.astrolize.com` the first time the fleet config is read after the update, keeping its token, colour and queued events. No reconnect is needed
+
 ## v0.62.0
 
 - New: `ac registry reconcile` makes the shared registry match what the repo shows (phase 60). A plain run only prints the plan; `--apply` writes it as one normal commit on the registry branch (no force-push), re-checking each claim at write time and naming any another writer changed meanwhile. An unreachable registry refuses and changes nothing
