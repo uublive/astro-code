@@ -1023,7 +1023,8 @@
       "owner": "matteo.alvazzi@gmail.com",
       "branch": "develop",
       "claimed_at": "2026-12-08T16:49:24.472Z",
-      "status": "active"
+      "status": "active",
+      "feature_branch": "feature/registry-reconcile"
     }
   ]
 }
