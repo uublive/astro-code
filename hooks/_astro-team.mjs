@@ -23,7 +23,8 @@ import { homedir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 
 const IDENTITY_TTL_SECONDS = 600;
-const CLOSED = new Set(['complete', 'retired']);
+// Phase 60: `abandoned` (set by `ac registry reconcile --abandon`) is closed work, like the others.
+const CLOSED = new Set(['complete', 'retired', 'abandoned']);
 
 const readJson = (p) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return null; } };
 const readText = (p) => { try { return readFileSync(p, 'utf8'); } catch { return null; } };

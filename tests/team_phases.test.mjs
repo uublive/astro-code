@@ -187,3 +187,15 @@ test('headBranch: slash names stay whole; detached is null; a worktree .git file
     assert.equal(headBranch(join(tmpdir(), 'ac-no-such-dir')), null);
   } finally { sh(root, 'worktree', 'remove', '--force', wt); done(root); }
 });
+
+// --- phase 60: an `abandoned` claim is closed work, like `complete` and `retired` -------------
+
+test('an abandoned claim of a teammate is not an open phase in the band, and not a row in status --json', async () => {
+  const { readContext } = await import('../hooks/_astro-ctx.mjs');
+  const { statusJson } = await import('../lib/nextstep.mjs');
+  const root = repo([claim(47, 'me@x.io'), claim(84, 'alex@team.io', { status: 'abandoned' }), claim(85, 'alex@team.io')]);
+  try {
+    assert.deepEqual(readContext(root, NOW).phases.map((p) => p.number), [47, 48, 85]);
+    assert.deepEqual(statusJson(root, NOW).phases.map((p) => p.number), [47, 48, 85]);
+  } finally { done(root); }
+});
