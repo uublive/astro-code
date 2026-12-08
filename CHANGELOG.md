@@ -2,6 +2,18 @@
 
 Release notes in full live on the [GitHub releases page](https://github.com/uublive/astro-code/releases).
 
+## v0.62.0
+
+- New: `ac registry reconcile` makes the shared registry match what the repo shows (phase 60). A plain run only prints the plan; `--apply` writes it as one normal commit on the registry branch (no force-push), re-checking each claim at write time and naming any another writer changed meanwhile. An unreachable registry refuses and changes nothing
+  - Phase claims are retired on proof: the folder is archived under `.astrocode/milestones/<m>/phases/`, recorded as `archived_milestone`, or the roadmap marks the phase complete. A current-roadmap phase that is not complete is never touched
+  - An old milestone closes once none of its phase claims is still active. The current milestone, the roadmap and phase folders are never modified
+  - Fix claims are retired when the fix is accepted, rejected or archived. An open fix is left alone
+  - Anything it cannot prove is listed with its evidence and changes only when named:
+    - `--abandon <n,…>` / `--abandon-fix <id,…>` (status `abandoned`, with `--reason`; the number is never handed out again)
+    - `--retire <n,…>` for a phase with a live folder outside the roadmap
+  - Duplicate ADR numbers in the repo are listed with both decisions. `--renumber-adr <file|id>` moves the one you name through `ac decision renumber`, leaving the change for a normal commit
+  - Roadmap/registry milestone drift and claims missing from the roadmap are reported, never fixed
+
 ## v0.61.2
 
 - Fix: `ac milestone repair` no longer reads a long, passing re-check as "still failing". It ran the fix's re-check through a piped 1 MB buffer, so a full suite that prints more (astrobot's gate, about 54k lines) was killed after about 11 minutes. The output now goes to `.astrocode/.local/repairs/<fix>-<attempt>.log`, and a failing attempt names its log
