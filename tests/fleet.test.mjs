@@ -784,3 +784,29 @@ test('ac fix accept reports fix_accepted with first_try; paused and not-connecte
   ]);
   assert.ok(!JSON.stringify(q).includes('Totals') && q.every((e) => !('cwd' in e) && /^p-/.test(e.project.name)));
 });
+
+// The fleet moved from fleet.astrolize.com to world.astrolize.com (2026-12-08). Every client keeps its own URL in
+// ~/.astro/fleet.json, so the move happens where that file is read: the first load rewrites the host, keeps the
+// token, colour and everything else, and saves it with the same 0600 mode.
+test('a saved fleet.astrolize.com address moves to world.astrolize.com on load, keeping everything else', async () => {
+  const f = await import('../hooks/_astro-fleet.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'ac-fleet-move-'));
+  try {
+    for (const [from, to] of [
+      ['https://fleet.astrolize.com', 'https://world.astrolize.com'],
+      ['https://fleet.astrolize.com/', 'https://world.astrolize.com/'],
+      ['https://fleet.astrolize.com/api', 'https://world.astrolize.com/api'],
+    ]) {
+      f.saveConfig({ url: from, token: 'tok-123', color: '#ff9f1c', name: 'mac', paused: true, hide_names: true }, dir);
+      const c = f.loadConfig(dir);
+      assert.deepEqual(c, { url: to, token: 'tok-123', color: '#ff9f1c', name: 'mac', paused: true, hide_names: true });
+      const saved = JSON.parse(readFileSync(join(dir, 'fleet.json'), 'utf8'));
+      assert.equal(saved.url, to, 'the move is saved, so it happens once');
+      assert.equal(statSync(join(dir, 'fleet.json')).mode & 0o777, 0o600);
+    }
+    for (const other of ['https://world.astrolize.com', 'https://fleet.example.com', 'https://notfleet.astrolize.com', 'http://localhost:8787']) {
+      f.saveConfig({ url: other, token: 't' }, dir);
+      assert.equal(f.loadConfig(dir).url, other, `${other} is left alone`);
+    }
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
