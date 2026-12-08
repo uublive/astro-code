@@ -1014,6 +1014,16 @@
       "branch": "fix/kit-multiple-email-attachments",
       "claimed_at": "2026-11-27T15:53:25.237Z",
       "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 60,
+      "milestone": 16,
+      "name": "ac registry reconcile: retire stale phase, milestone and fix claims, settle orphans and duplicate ADR claims, dry run by default",
+      "owner": "matteo.alvazzi@gmail.com",
+      "branch": "develop",
+      "claimed_at": "2026-12-08T16:49:24.472Z",
+      "status": "active"
     }
   ]
 }
