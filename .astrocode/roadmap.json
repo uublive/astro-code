@@ -49,7 +49,7 @@
       "number": 60,
       "name": "ac registry reconcile: retire stale phase, milestone and fix claims, settle orphans and duplicate ADR claims, dry run by default",
       "slug": "60-ac-registry-reconcile-retire-stale",
-      "status": "pending",
+      "status": "verified",
       "milestone": 16
     }
   ]
