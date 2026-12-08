@@ -311,3 +311,21 @@ test('status --json stays offline: an unreachable remote still succeeds and the 
   assert.equal(j.registry, true);
   assert.equal(readFileSync(j.registry_ref, 'utf8'), before);
 });
+
+// --- phase 60: an `abandoned` claim is closed work, never an open registry-only row ---------
+test('a registry-only phase claim set to abandoned is not a row in ac status --json', async () => {
+  const { transact } = await import('../lib/shared.mjs');
+  const { home, a, b } = mkTeam();
+  const live = await claimPhase(b, 'Bravo live');
+  const gone = await claimPhase(b, 'Bravo gone');
+  const res = transact(b, { remote: 'origin', branch: 'astro-registry', message: 'abandon' }, (files) => {
+    const reg = JSON.parse(files['registry.json']);
+    reg.claims.find((c) => c.type === 'phase' && c.number === gone).status = 'abandoned';
+    return { updates: { 'registry.json': JSON.stringify(reg, null, 2) + '\n' } };
+  });
+  assert.equal(res.ok, true, res.error);
+  readRegistry(a);
+  const numbers = statusH(home, a).phases.map((p) => p.number);
+  assert.ok(numbers.includes(live));
+  assert.ok(!numbers.includes(gone), 'abandoned claim 2 is closed work');
+});

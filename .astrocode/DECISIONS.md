@@ -636,3 +636,10 @@ _2026-11-22 · at 60d8994_
 
 **Rejected:** A fixed 2 workers (wastes an idle big machine); no default limit (what crashed the Mac); refusing a second job (fails unattended runs); an early stop on survivors (partial lists cost more verify rounds)
 
+## ADR-097 — `ac registry reconcile` retires a claim only on proof in the repo, changes an unproven claim only when a human names it, and adds the closed claim status `abandoned`, which never frees its number
+_2026-12-08 · at d97d43c_
+
+**Why:** stale `active` claims had no command to clear them (astrobot: 38 phase and 21 fix claims) and hand-editing the registry is forbidden. Pinned: an archive folder alone is proof; a claim is matched by its whole recorded content and skipped when it changed; `--apply` refuses whole when a named value is not eligible; a milestone closes only when it is below the roadmap's current one and none of its phase claims is still active; drift is reported and never fixed; an ADR moves only through `ac decision renumber`
+
+**Rejected:** retiring on a verdict alone; freeing an abandoned number; applying the eligible names while ignoring a mistyped one; closing any non-current milestone with no active claims (it would close one claimed ahead); a second renumber implementation
+

@@ -44,6 +44,13 @@
       "accepted_kind": "human",
       "accepted_at": "2026-11-23T10:22:24.857Z",
       "accepted_evidence": "composer"
+    },
+    {
+      "number": 60,
+      "name": "ac registry reconcile: retire stale phase, milestone and fix claims, settle orphans and duplicate ADR claims, dry run by default",
+      "slug": "60-ac-registry-reconcile-retire-stale",
+      "status": "verified",
+      "milestone": 16
     }
   ]
 }

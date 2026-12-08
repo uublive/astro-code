@@ -137,6 +137,8 @@ import {
 import { inForceText } from '../lib/decisions.mjs';
 import { backfillAdr } from '../lib/adrbackfill.mjs';
 import { renumberDecision } from '../lib/adrrenumber.mjs';
+import { reconcileRegistry } from '../lib/reconcile.mjs';
+import { renderReconcile } from '../lib/reconcileview.mjs';
 import { stampedTaskIds, planIdCollisions } from '../lib/stamps.mjs';
 import { completeMilestone, belongsToMilestone, plannedMilestones } from '../lib/milestone.mjs';
 import { recordSurprise } from '../lib/surprises.mjs';
@@ -284,6 +286,9 @@ const ALLOWED_FLAGS = {
   'canon check': [],
   'canon stats': [],
   'registry init': ['force'],
+  // Phase 60 — a dry run unless `--apply`: a typo'd flag (`--dry-run`, `--abandon-fixes`) must not be
+  // dropped while the rest of the line goes on to write the shared registry.
+  'registry reconcile': ['apply', 'json', 'abandon', 'retire', 'abandon-fix', 'reason', 'renumber-adr'],
   // ADR-074 — `witnessed` is the optional witness mod TELLING ac what it saw; ac never detects.
   // ADR-081 — `evidence` is a CITATION of a decision made elsewhere, stored beside the record; it never signs.
   'phase accept': ['by', 'force', 'agent', 'witnessed', 'evidence'],
@@ -497,6 +502,58 @@ function flagValues(rawTail, name) {
     }
   }
   return out;
+}
+
+// Phase 60 — the list flags of `registry reconcile`, read from the raw `tail` for the same reason as
+// `flagValues` (`parseArgs` keeps only the last of a repeated flag) and in BOTH forms, `--flag value` and
+// `--flag=value`. Unlike `flagValues` it does not skip a flag that has no value: it reports it, because a
+// bare `--abandon` silently dropped would turn a reviewed list into a different one. `{ values, bare }`.
+function flagList(rawTail, name) {
+  const values = [];
+  let bare = false;
+  for (let i = 0; i < rawTail.length; i++) {
+    const a = rawTail[i];
+    if (a === `--${name}`) {
+      const v = rawTail[i + 1];
+      if (v === undefined || v.startsWith('--')) bare = true;
+      else { values.push(v); i++; }
+    } else if (a.startsWith(`--${name}=`)) {
+      const v = a.slice(name.length + 3);
+      if (v === '') bare = true; else values.push(v);
+    }
+  }
+  return { values, bare };
+}
+
+// Phase 60 — every check on the arguments of `ac registry reconcile`, BEFORE the registry is read: a
+// mistyped list must die here, never half-apply (ADR-029). Returns the `named` and `renumber` inputs.
+function reconcileArgs(rawTail, flags, pos) {
+  checkFlags('registry reconcile', flags);
+  if (pos.length > 1) die(`unexpected argument "${pos[1]}" — usage: ac registry reconcile [--apply] [--json] [--abandon <n,…>] [--retire <n,…>] [--abandon-fix <id,…>] [--reason "…"] [--renumber-adr <file|id>]…`);
+  for (const f of ['apply', 'json']) {
+    if (flags[f] !== undefined && flags[f] !== true) die(`--${f} takes no value (got "${flags[f]}") — it would swallow the next word`);
+  }
+  const list = (name, split) => {
+    const { values, bare } = flagList(rawTail, name);
+    if (bare) die(`--${name} needs a value`);
+    return split ? values.flatMap((v) => v.split(',')) : values;
+  };
+  const numbers = (name) => list(name, true).map((v) => {
+    if (!/^\d+$/.test(v)) die(`--${name} takes phase numbers, comma separated (got "${v}")`);
+    return Number(v);
+  });
+  const abandon = numbers('abandon');
+  const retire = numbers('retire');
+  const abandonFix = list('abandon-fix', true).map((v) => v.trim());
+  if (abandonFix.some((v) => !v)) die('--abandon-fix needs fix ids, comma separated (got an empty one)');
+  const renumber = list('renumber-adr', false);
+  let reason;
+  if (flags.reason !== undefined) {
+    if (typeof flags.reason !== 'string' || !flags.reason.trim()) die('--reason needs text');
+    if (!abandon.length && !abandonFix.length) die('--reason goes with --abandon or --abandon-fix (it is recorded on what is abandoned)');
+    reason = flags.reason.trim();
+  }
+  return { named: { abandon, retire, abandonFix, ...(reason ? { reason } : {}) }, renumber };
 }
 
 // Phase 22 (P10) — none of these principles flags ever take a value, but `parseArgs`
@@ -745,6 +802,8 @@ const HELP = `astro-code — lean, multi-developer planning for Claude Code
   ac stats [--since ISO|--session ID] token usage (fresh vs cache) + wall-clock from transcripts
   ac registry init [--force]          create the orphan registry branch + backfill from roadmaps
   ac registry show                    print the shared numbering registry
+  ac registry reconcile [--apply] [--json] [--abandon <n,…>] [--retire <n,…>] [--abandon-fix <id,…>] [--reason "…"] [--renumber-adr <file|id>]…
+                                       retire claims the repo proves finished; list the rest for a human (plan only unless --apply)
   ac tune [--user] [--undo]           apply astro-recommended Claude settings (additive, reversible)
   ac statusline [install|preview]     wire the rich statusline (recap·model·ctx-bar·M/P) or preview it
   ac statusline gauges [<gauge|all> <both|bar|percent>]  what each gauge (ctx, 5h, 7d, cap) shows (~/.astro/config.json)
@@ -3280,7 +3339,25 @@ async function main() {
         else console.log(`• registry already initialized (${res.claims} claim(s)) — pass --force to rebuild from roadmaps`);
         return;
       }
-      if (pos[0] !== 'show') die('usage: ac registry <show|init [--force]>');
+      if (pos[0] === 'reconcile') {
+        const { named, renumber } = reconcileArgs(tail, flags, pos);
+        const report = await reconcileRegistry({ root: r, apply: flags.apply === true, named, renumber });
+        // an ADR move that failed AFTER the registry write: the write stands, the exit code says so
+        const renumberFailed = report.ok && report.applied && report.adr.renumber.some((x) => !x.ok);
+        if (flags.json === true) {
+          json(report); // exactly one document on stdout; the exit code carries the failure
+          if (!report.ok || renumberFailed) process.exitCode = 1;
+          return;
+        }
+        if (!report.ok) {
+          if (report.changes) for (const line of renderReconcile(report)) console.log(line);
+          die(report.error);
+        }
+        for (const line of renderReconcile(report)) console.log(line);
+        if (renumberFailed) process.exitCode = 1;
+        return;
+      }
+      if (pos[0] !== 'show') die('usage: ac registry <show|init [--force]|reconcile [--apply] [--json] [--abandon <n,…>] [--retire <n,…>] [--abandon-fix <id,…>] [--reason "…"] [--renumber-adr <file|id>]>');
       const reg = readRegistry(r);
       if (!reg.available) {
         console.error(
