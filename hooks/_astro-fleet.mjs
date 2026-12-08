@@ -94,9 +94,26 @@ export function ensureDir(dir) {
 
 // --- config ----------------------------------------------------------------------
 
+// A fleet that moved host. Each client keeps its URL in fleet.json, so the move happens here, where every hook,
+// flush and `ac fleet` command reads it: the host is rewritten once and saved; token and the rest are kept.
+const MOVED_HOSTS = { 'fleet.astrolize.com': 'world.astrolize.com' }; // 2026-12-08
+
+export function movedUrl(url) {
+  let u;
+  try { u = new URL(String(url)); } catch { return null; }
+  const to = MOVED_HOSTS[u.hostname];
+  return to ? String(url).replace(`//${u.host}`, `//${to}${u.port ? `:${u.port}` : ''}`) : null;
+}
+
 export function loadConfig(dir = fleetDir()) {
   const c = readJson(fleetPaths(dir).config);
-  return c && typeof c === 'object' && c.url && c.token ? c : null;
+  if (!(c && typeof c === 'object' && c.url && c.token)) return null;
+  const moved = movedUrl(c.url);
+  if (moved) {
+    c.url = moved;
+    try { saveConfig(c, dir); } catch { /* still use the new address; the next load retries the save */ }
+  }
+  return c;
 }
 
 // The token is a credential: 0600 file in a 0700 directory, written atomically so a
