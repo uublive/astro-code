@@ -11,7 +11,12 @@
 // scenario and prints P and R, for a human UAT:
 //   node tests/fixtures/reconcilescenario.mjs [--adr]
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, chmodSync } from 'node:fs';
+import { mkdtempSync as mkdtemp, mkdirSync, readFileSync, writeFileSync, chmodSync, rmSync } from 'node:fs';
+
+// Every scenario folder is removed when the test process exits, pass or fail: a run used to leave ~50 behind.
+const made = [];
+const mkdtempSync = (prefix) => { const d = mkdtemp(prefix); made.push(d); return d; };
+process.on('exit', () => { for (const d of made) rmSync(d, { recursive: true, force: true }); });
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
