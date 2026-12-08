@@ -1,0 +1,3896 @@
+{
+  "version": 1,
+  "claims": [
+    {
+      "owner": "teammate@example.com",
+      "branch": "HEAD",
+      "claimed_at": "2026-08-29T20:49:01.186Z",
+      "name": "",
+      "type": "milestone",
+      "number": 1,
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 1,
+      "milestone": 1,
+      "name": "phase 1",
+      "owner": "teammate@example.com",
+      "branch": "HEAD",
+      "claimed_at": "2026-08-29T20:50:29.815Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 2,
+      "milestone": 1,
+      "name": "phase 2",
+      "owner": "teammate@example.com",
+      "branch": "HEAD",
+      "claimed_at": "2026-08-29T20:50:37.491Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 3,
+      "milestone": 1,
+      "name": "phase 3",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-29T22:58:41.554Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 4,
+      "milestone": 1,
+      "name": "phase 4",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-29T23:55:33.980Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 5,
+      "milestone": 1,
+      "name": "phase 5",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-29T23:55:40.335Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 6,
+      "milestone": 1,
+      "name": "phase 6",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-30T00:14:27.260Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 7,
+      "milestone": 1,
+      "name": "phase 7",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-30T00:41:03.938Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 8,
+      "milestone": 1,
+      "name": "phase 8",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-30T00:41:10.194Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 9,
+      "milestone": 1,
+      "name": "phase 9",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-30T00:41:16.505Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 10,
+      "milestone": 1,
+      "name": "phase 10",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-30T00:41:23.119Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 11,
+      "milestone": 1,
+      "name": "phase 11",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-30T09:00:31.606Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 12,
+      "milestone": 1,
+      "name": "phase 12",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-30T09:11:56.470Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 13,
+      "milestone": 1,
+      "name": "phase 13",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-30T09:12:02.775Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 14,
+      "milestone": 1,
+      "name": "phase 14",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-30T09:12:09.067Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 15,
+      "milestone": 1,
+      "name": "phase 15",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-30T09:27:16.593Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 16,
+      "milestone": 1,
+      "name": "phase 16",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-30T10:07:19.356Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 17,
+      "milestone": 1,
+      "name": "phase 17",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-30T10:07:25.984Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 18,
+      "milestone": 1,
+      "name": "phase 18",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-30T12:17:48.615Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 19,
+      "milestone": 1,
+      "name": "phase 19",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-30T14:35:31.021Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 20,
+      "milestone": 1,
+      "name": "phase 20",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-30T14:40:18.742Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 21,
+      "milestone": 1,
+      "name": "phase 21",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-30T15:10:08.536Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 22,
+      "milestone": 1,
+      "name": "phase 22",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-30T16:06:11.605Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 23,
+      "milestone": 1,
+      "name": "phase 23",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-30T16:15:10.219Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 24,
+      "milestone": 1,
+      "name": "phase 24",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-30T19:45:11.199Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 25,
+      "milestone": 1,
+      "name": "phase 25",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-30T22:25:03.741Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 26,
+      "milestone": 1,
+      "name": "phase 26",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-30T23:36:43.446Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 27,
+      "milestone": 1,
+      "name": "phase 27",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-30T23:36:51.024Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 28,
+      "milestone": 1,
+      "name": "phase 28",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-30T23:36:58.470Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 29,
+      "milestone": 1,
+      "name": "phase 29",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-30T23:37:05.900Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 30,
+      "milestone": 1,
+      "name": "phase 30",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-30T23:44:29.912Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 31,
+      "milestone": 1,
+      "name": "phase 31",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-31T00:10:19.078Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 32,
+      "milestone": 1,
+      "name": "phase 32",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-31T00:10:26.387Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 33,
+      "milestone": 1,
+      "name": "phase 33",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-31T00:10:33.569Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 34,
+      "milestone": 1,
+      "name": "phase 34",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-31T00:22:31.250Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 35,
+      "milestone": 1,
+      "name": "phase 35",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-31T06:20:22.974Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 36,
+      "milestone": 1,
+      "name": "phase 36",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-31T09:07:16.301Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 37,
+      "milestone": 1,
+      "name": "phase 37",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-08-31T14:35:39.475Z",
+      "status": "complete"
+    },
+    {
+      "type": "milestone",
+      "number": 2,
+      "name": "milestone 2",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-08-31T18:29:18.710Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 38,
+      "milestone": 2,
+      "name": "phase 38",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-08-31T18:29:36.694Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 39,
+      "milestone": 2,
+      "name": "phase 39",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-08-31T18:29:43.899Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 40,
+      "milestone": 2,
+      "name": "phase 40",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-08-31T18:29:51.824Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 41,
+      "milestone": 2,
+      "name": "phase 41",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-08-31T18:30:05.929Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 42,
+      "milestone": 2,
+      "name": "phase 42",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-08-31T18:30:13.354Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 43,
+      "milestone": 2,
+      "name": "phase 43",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-08-31T18:30:38.086Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 44,
+      "milestone": 2,
+      "name": "phase 44",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-08-31T18:30:46.724Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 45,
+      "milestone": 2,
+      "name": "phase 45",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-08-31T18:30:59.380Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 46,
+      "milestone": 2,
+      "name": "phase 46",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-08-31T18:31:18.787Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 47,
+      "milestone": 2,
+      "name": "phase 47",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-08-31T18:31:25.624Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 48,
+      "milestone": 2,
+      "name": "phase 48",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-08-31T18:31:40.652Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 49,
+      "milestone": 2,
+      "name": "phase 49",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-04T00:45:03.645Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 50,
+      "milestone": 2,
+      "name": "phase 50",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-10T20:53:46.084Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 51,
+      "milestone": 2,
+      "name": "phase 51",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-11T00:22:29.869Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 52,
+      "milestone": 2,
+      "name": "phase 52",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-11T06:13:55.413Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 53,
+      "milestone": 2,
+      "name": "phase 53",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-11T17:22:11.316Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 54,
+      "milestone": 2,
+      "name": "phase 54",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-29T23:12:14.364Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 55,
+      "milestone": 2,
+      "name": "phase 55",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-29T23:12:22.610Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 56,
+      "milestone": 2,
+      "name": "phase 56",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-29T23:12:28.321Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 57,
+      "milestone": 2,
+      "name": "phase 57",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-29T23:12:34.091Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-29-fix-83281",
+      "name": "fix 2026-09-29-fix-83281",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-29T23:56:31.186Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-29-fix-94581",
+      "name": "fix 2026-09-29-fix-94581",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-29T23:56:35.583Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-29-fix-6627",
+      "name": "fix 2026-09-29-fix-6627",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-29T23:56:57.716Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-29-fix-64117",
+      "name": "fix 2026-09-29-fix-64117",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-29T23:57:01.576Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-29-fix-486",
+      "name": "fix 2026-09-29-fix-486",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-29T23:57:05.087Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-29-fix-55243",
+      "name": "fix 2026-09-29-fix-55243",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-29T23:57:08.594Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-29-fix-48547",
+      "name": "fix 2026-09-29-fix-48547",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-29T23:57:12.446Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-29-fix-47094",
+      "name": "fix 2026-09-29-fix-47094",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-29T23:57:34.346Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-29-fix-72147",
+      "name": "fix 2026-09-29-fix-72147",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-29T23:57:38.592Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-29-fix-56011",
+      "name": "fix 2026-09-29-fix-56011",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-29T23:57:43.391Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-29-fix-60812",
+      "name": "fix 2026-09-29-fix-60812",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-29T23:57:47.506Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-29-fix-17035",
+      "name": "fix 2026-09-29-fix-17035",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-29T23:57:52.544Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-29-fix-90334",
+      "name": "fix 2026-09-29-fix-90334",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-29T23:57:59.652Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-29-fix-32621",
+      "name": "fix 2026-09-29-fix-32621",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-29T23:58:06.732Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-29-fix-42378",
+      "name": "fix 2026-09-29-fix-42378",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-29T23:58:15.205Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-29-fix-91310",
+      "name": "fix 2026-09-29-fix-91310",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-29T23:58:20.922Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-29-fix-39249",
+      "name": "fix 2026-09-29-fix-39249",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-29T23:58:44.415Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-29-fix-42912",
+      "name": "fix 2026-09-29-fix-42912",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-29T23:58:49.283Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-78994",
+      "name": "fix 2026-09-30-fix-78994",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T14:02:39.685Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-56854",
+      "name": "fix 2026-09-30-fix-56854",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T14:11:51.134Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-99790",
+      "name": "fix 2026-09-30-fix-99790",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:46:53.613Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-67975",
+      "name": "fix 2026-09-30-fix-67975",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:46:59.180Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-30042",
+      "name": "fix 2026-09-30-fix-30042",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:47:04.816Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-2258",
+      "name": "fix 2026-09-30-fix-2258",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:47:10.317Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-43401",
+      "name": "fix 2026-09-30-fix-43401",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:47:15.379Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-57729",
+      "name": "fix 2026-09-30-fix-57729",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:47:19.292Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-73028",
+      "name": "fix 2026-09-30-fix-73028",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:47:22.620Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-89274",
+      "name": "fix 2026-09-30-fix-89274",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:47:28.137Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-23704",
+      "name": "fix 2026-09-30-fix-23704",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:47:33.873Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-13860",
+      "name": "fix 2026-09-30-fix-13860",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:47:39.265Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-4474",
+      "name": "fix 2026-09-30-fix-4474",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:47:44.323Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-90020",
+      "name": "fix 2026-09-30-fix-90020",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:47:49.688Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-31700",
+      "name": "fix 2026-09-30-fix-31700",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:47:55.046Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-9450",
+      "name": "fix 2026-09-30-fix-9450",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:48:00.443Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-89087",
+      "name": "fix 2026-09-30-fix-89087",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:48:06.288Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-18398",
+      "name": "fix 2026-09-30-fix-18398",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:48:11.652Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-72587",
+      "name": "fix 2026-09-30-fix-72587",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:48:16.583Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-12021",
+      "name": "fix 2026-09-30-fix-12021",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:48:20.906Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-37261",
+      "name": "fix 2026-09-30-fix-37261",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:48:26.314Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-43281",
+      "name": "fix 2026-09-30-fix-43281",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:48:31.034Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-89640",
+      "name": "fix 2026-09-30-fix-89640",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:48:36.020Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-44977",
+      "name": "fix 2026-09-30-fix-44977",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:48:41.224Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-48374",
+      "name": "fix 2026-09-30-fix-48374",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:48:46.442Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-83046",
+      "name": "fix 2026-09-30-fix-83046",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:48:51.596Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-67",
+      "name": "fix 2026-09-30-fix-67",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:48:56.858Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-99658",
+      "name": "fix 2026-09-30-fix-99658",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:50:29.910Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-63242",
+      "name": "fix 2026-09-30-fix-63242",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:50:36.123Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-64705",
+      "name": "fix 2026-09-30-fix-64705",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:50:45.545Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-32127",
+      "name": "fix 2026-09-30-fix-32127",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:50:51.144Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-659",
+      "name": "fix 2026-09-30-fix-659",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:50:57.544Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-3878",
+      "name": "fix 2026-09-30-fix-3878",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:51:02.787Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-21337",
+      "name": "fix 2026-09-30-fix-21337",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:51:08.323Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-36387",
+      "name": "fix 2026-09-30-fix-36387",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:51:13.986Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-39603",
+      "name": "fix 2026-09-30-fix-39603",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:51:21.515Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-91277",
+      "name": "fix 2026-09-30-fix-91277",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:51:27.663Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-09-30-fix-21200",
+      "name": "fix 2026-09-30-fix-21200",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-09-30T21:51:33.737Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 58,
+      "milestone": 2,
+      "name": "phase 58",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-10-05T23:23:57.185Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 59,
+      "milestone": 2,
+      "name": "phase 59",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-10-08T00:46:20.289Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 60,
+      "milestone": 2,
+      "name": "phase 60",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-10-08T01:02:18.242Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 61,
+      "milestone": 2,
+      "name": "phase 61",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-10-08T08:52:17.216Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 62,
+      "milestone": 2,
+      "name": "phase 62",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-10-09T00:26:00.807Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 63,
+      "milestone": 2,
+      "name": "phase 63",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-10-09T00:26:07.755Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 64,
+      "milestone": 2,
+      "name": "phase 64",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-10-09T00:26:14.546Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 65,
+      "milestone": 2,
+      "name": "phase 65",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-10-09T00:26:21.413Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 66,
+      "milestone": 2,
+      "name": "phase 66",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-10-10T16:00:38.608Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 67,
+      "milestone": 2,
+      "name": "phase 67",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-10-10T16:00:45.367Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 68,
+      "milestone": 2,
+      "name": "phase 68",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-10-10T16:02:59.510Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 69,
+      "milestone": 2,
+      "name": "phase 69",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-10-10T16:03:06.238Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 70,
+      "milestone": 2,
+      "name": "phase 70",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-10-10T16:03:12.748Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 71,
+      "milestone": 2,
+      "name": "phase 71",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-12T17:41:39.979Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 72,
+      "milestone": 2,
+      "name": "phase 72",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-12T21:44:35.568Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-13-fix-2627",
+      "name": "fix 2026-10-13-fix-2627",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-13T15:22:53.736Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-13-fix-82107",
+      "name": "fix 2026-10-13-fix-82107",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-13T15:38:12.171Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 73,
+      "milestone": 2,
+      "name": "phase 73",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-10-14T01:11:00.204Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 74,
+      "milestone": 2,
+      "name": "phase 74",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-10-14T20:50:17.696Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-15-fix-5426",
+      "name": "fix 2026-10-15-fix-5426",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-10-15T22:06:12.308Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-15-fix-4574",
+      "name": "fix 2026-10-15-fix-4574",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-10-15T22:08:32.180Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-15-fix-54374",
+      "name": "fix 2026-10-15-fix-54374",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-10-15T22:09:23.914Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-15-fix-78601",
+      "name": "fix 2026-10-15-fix-78601",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-10-15T22:10:19.423Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-15-fix-27065",
+      "name": "fix 2026-10-15-fix-27065",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-10-15T22:16:01.958Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-15-fix-29493",
+      "name": "fix 2026-10-15-fix-29493",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-10-15T22:20:45.240Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-15-fix-85575",
+      "name": "fix 2026-10-15-fix-85575",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-10-15T22:23:12.246Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-15-fix-41956",
+      "name": "fix 2026-10-15-fix-41956",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-10-15T22:25:36.176Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-15-fix-40006",
+      "name": "fix 2026-10-15-fix-40006",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-10-15T22:27:59.200Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 75,
+      "milestone": 2,
+      "name": "phase 75",
+      "owner": "teammate@example.com",
+      "branch": "main",
+      "claimed_at": "2026-10-16T16:15:49.253Z",
+      "status": "complete"
+    },
+    {
+      "type": "milestone",
+      "number": 3,
+      "name": "milestone 3",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-16T18:12:33.022Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 76,
+      "milestone": 3,
+      "name": "phase 76",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-16T18:12:55.798Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 77,
+      "milestone": 3,
+      "name": "phase 77",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-16T18:13:09.858Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 78,
+      "milestone": 3,
+      "name": "phase 78",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-16T18:13:27.684Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 79,
+      "milestone": 3,
+      "name": "phase 79",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-16T18:13:42.365Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 80,
+      "milestone": 3,
+      "name": "phase 80",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-16T18:13:57.693Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 81,
+      "milestone": 3,
+      "name": "phase 81",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-16T18:14:16.537Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 82,
+      "milestone": 3,
+      "name": "phase 82",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-20T00:40:19.942Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 83,
+      "milestone": 3,
+      "name": "phase 83",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-20T13:52:32.032Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-21-fix-73150",
+      "name": "fix 2026-10-21-fix-73150",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-21T20:15:21.122Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 84,
+      "milestone": 4,
+      "name": "phase 84",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-21T22:23:34.188Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 85,
+      "milestone": 2,
+      "name": "phase 85",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-21T22:35:42.793Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 86,
+      "milestone": 2,
+      "name": "phase 86",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-21T22:35:52.694Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-21-fix-82342",
+      "name": "fix 2026-10-21-fix-82342",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-21T23:41:30.722Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-21-fix-18922",
+      "name": "fix 2026-10-21-fix-18922",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-21T23:56:13.749Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 87,
+      "milestone": 4,
+      "name": "phase 87",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-22T00:14:05.933Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 88,
+      "milestone": 4,
+      "name": "phase 88",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-22T00:26:38.724Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 89,
+      "milestone": 2,
+      "name": "phase 89",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-22T12:26:41.904Z",
+      "status": "complete"
+    },
+    {
+      "type": "milestone",
+      "number": 4,
+      "name": "milestone 4",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-22T13:12:26.063Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 90,
+      "milestone": 4,
+      "name": "phase 90",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-22T13:13:15.490Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 91,
+      "milestone": 4,
+      "name": "phase 91",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-22T13:13:18.975Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 92,
+      "milestone": 4,
+      "name": "phase 92",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-22T13:13:22.303Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 93,
+      "milestone": 4,
+      "name": "phase 93",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-22T19:56:55.045Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-22-fix-50128",
+      "name": "fix 2026-10-22-fix-50128",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-22T20:35:48.092Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-22-fix-2901",
+      "name": "fix 2026-10-22-fix-2901",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-22T22:58:19.557Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-22-fix-96607",
+      "name": "fix 2026-10-22-fix-96607",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-22T22:59:42.055Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-22-fix-460",
+      "name": "fix 2026-10-22-fix-460",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-22T22:59:47.518Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-23-fix-88873",
+      "name": "fix 2026-10-23-fix-88873",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-23T01:05:10.059Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-23-fix-32571",
+      "name": "fix 2026-10-23-fix-32571",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-23T03:29:07.960Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-23-fix-24672",
+      "name": "fix 2026-10-23-fix-24672",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-23T11:17:36.966Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 94,
+      "milestone": 2,
+      "name": "phase 94",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-23T11:54:23.919Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 95,
+      "milestone": 4,
+      "name": "phase 95",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-23T13:06:35.627Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 96,
+      "milestone": 4,
+      "name": "phase 96",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-23T20:01:40.737Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 97,
+      "milestone": 4,
+      "name": "phase 97",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-24T08:27:11.393Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-24-fix-46191",
+      "name": "fix 2026-10-24-fix-46191",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-24T08:27:15.083Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-24-fix-94403",
+      "name": "fix 2026-10-24-fix-94403",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-24T08:27:18.944Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-24-fix-73754",
+      "name": "fix 2026-10-24-fix-73754",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-24T16:23:21.724Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 98,
+      "milestone": 4,
+      "name": "phase 98",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-24T17:30:30.265Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 99,
+      "milestone": 4,
+      "name": "phase 99",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-24T17:46:53.390Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 100,
+      "milestone": 4,
+      "name": "phase 100",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-24T17:56:19.503Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-26-fix-92122",
+      "name": "fix 2026-10-26-fix-92122",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-26T02:45:39.591Z",
+      "status": "active"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-26-fix-28795",
+      "name": "fix 2026-10-26-fix-28795",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-26T03:03:42.032Z",
+      "status": "active"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-26-fix-50033",
+      "name": "fix 2026-10-26-fix-50033",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-26T03:17:36.579Z",
+      "status": "active"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-26-fix-78788",
+      "name": "fix 2026-10-26-fix-78788",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-26T03:30:26.604Z",
+      "status": "active"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-26-fix-13210",
+      "name": "fix 2026-10-26-fix-13210",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-26T03:42:35.284Z",
+      "status": "active"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-26-fix-10622",
+      "name": "fix 2026-10-26-fix-10622",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-26T03:59:54.385Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 103,
+      "milestone": 4,
+      "name": "phase 103",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-26T04:53:03.849Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-26-fix-28736",
+      "name": "fix 2026-10-26-fix-28736",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-26T13:10:50.510Z",
+      "status": "complete"
+    },
+    {
+      "type": "milestone",
+      "number": 5,
+      "name": "milestone 5",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-26T15:55:44.224Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 104,
+      "milestone": 5,
+      "name": "phase 104",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-26T15:56:03.266Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 105,
+      "milestone": 5,
+      "name": "phase 105",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-26T15:56:06.300Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 106,
+      "milestone": 5,
+      "name": "phase 106",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-26T15:56:09.380Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 107,
+      "milestone": 5,
+      "name": "phase 107",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-26T15:56:12.505Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 108,
+      "milestone": 5,
+      "name": "phase 108",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-26T15:56:15.644Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 109,
+      "milestone": 5,
+      "name": "phase 109",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-26T15:56:18.611Z",
+      "status": "active"
+    },
+    {
+      "type": "milestone",
+      "number": 6,
+      "name": "milestone 6",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-27T08:32:59.845Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 110,
+      "milestone": 5,
+      "name": "phase 110",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-27T16:24:10.399Z",
+      "status": "active"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-27-fix-35867",
+      "name": "fix 2026-10-27-fix-35867",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-27T23:38:42.455Z",
+      "status": "complete"
+    },
+    {
+      "type": "milestone",
+      "number": 7,
+      "name": "milestone 7",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-30T19:43:14.709Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 111,
+      "milestone": 7,
+      "name": "phase 111",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-30T19:43:38.416Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 112,
+      "milestone": 7,
+      "name": "phase 112",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-30T19:43:55.267Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 113,
+      "milestone": 7,
+      "name": "phase 113",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-30T19:44:11.952Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 114,
+      "milestone": 7,
+      "name": "phase 114",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-30T19:44:28.196Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 115,
+      "milestone": 7,
+      "name": "phase 115",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-30T19:44:44.392Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 116,
+      "milestone": 5,
+      "name": "phase 116",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-30T20:28:39.971Z",
+      "status": "active"
+    },
+    {
+      "type": "fix",
+      "id": "2026-10-31-fix-96748",
+      "name": "fix 2026-10-31-fix-96748",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-10-31T12:03:13.798Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 117,
+      "milestone": 5,
+      "name": "phase 117",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-02T00:40:53.859Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 118,
+      "milestone": 5,
+      "name": "phase 118",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-02T01:23:47.232Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 119,
+      "milestone": 6,
+      "name": "phase 119",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-02T01:54:53.301Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 120,
+      "milestone": 5,
+      "name": "phase 120",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-02T09:46:25.391Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 121,
+      "milestone": 5,
+      "name": "phase 121",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-02T17:49:49.132Z",
+      "status": "active"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-02-fix-80797",
+      "name": "fix 2026-11-02-fix-80797",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-02T17:53:32.711Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-02-fix-94659",
+      "name": "fix 2026-11-02-fix-94659",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-02T19:46:55.810Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 122,
+      "milestone": 5,
+      "name": "phase 122",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-03T19:39:59.712Z",
+      "status": "active"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-03-fix-5102",
+      "name": "fix 2026-11-03-fix-5102",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-03T19:41:57.028Z",
+      "status": "active"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-04-fix-78799",
+      "name": "fix 2026-11-04-fix-78799",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-04T11:40:53.588Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 123,
+      "milestone": 5,
+      "name": "phase 123",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-05T03:14:56.269Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 124,
+      "milestone": 5,
+      "name": "phase 124",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-05T04:43:34.656Z",
+      "status": "active"
+    },
+    {
+      "type": "milestone",
+      "number": 8,
+      "name": "milestone 8",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-05T10:04:41.477Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 125,
+      "milestone": 8,
+      "name": "phase 125",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-05T10:05:04.759Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 126,
+      "milestone": 8,
+      "name": "phase 126",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-05T10:05:20.445Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 127,
+      "milestone": 8,
+      "name": "phase 127",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-05T10:05:35.858Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 128,
+      "milestone": 8,
+      "name": "phase 128",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-05T10:05:51.787Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 129,
+      "milestone": 8,
+      "name": "phase 129",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-05T10:06:07.617Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 130,
+      "milestone": 8,
+      "name": "phase 130",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-05T10:06:23.125Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-06-fix-84206",
+      "name": "fix 2026-11-06-fix-84206",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-06T00:18:15.377Z",
+      "status": "active"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-06-fix-80378",
+      "name": "fix 2026-11-06-fix-80378",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-06T00:18:20.260Z",
+      "status": "active"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-06-fix-94385",
+      "name": "fix 2026-11-06-fix-94385",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-06T00:44:51.993Z",
+      "status": "active"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-06-fix-21287",
+      "name": "fix 2026-11-06-fix-21287",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-06T01:09:40.560Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 131,
+      "milestone": 5,
+      "name": "phase 131",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-06T02:29:48.205Z",
+      "status": "active"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-06-fix-52858",
+      "name": "fix 2026-11-06-fix-52858",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-06T09:03:43.845Z",
+      "status": "active"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-07-fix-6341",
+      "name": "fix 2026-11-07-fix-6341",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-07T06:55:40.020Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-09-fix-57592",
+      "name": "fix 2026-11-09-fix-57592",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-09T10:43:26.804Z",
+      "status": "active"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-09-fix-4782",
+      "name": "fix 2026-11-09-fix-4782",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-09T11:54:13.809Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 132,
+      "milestone": 8,
+      "name": "phase 132",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-10T10:31:19.201Z",
+      "status": "complete"
+    },
+    {
+      "type": "milestone",
+      "number": 9,
+      "name": "milestone 9",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-10T17:28:24.035Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 133,
+      "milestone": 9,
+      "name": "phase 133",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-10T17:28:50.511Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 134,
+      "milestone": 9,
+      "name": "phase 134",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-10T17:29:05.963Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 135,
+      "milestone": 9,
+      "name": "phase 135",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-10T17:29:21.638Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 136,
+      "milestone": 9,
+      "name": "phase 136",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-10T17:29:36.736Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 137,
+      "milestone": 9,
+      "name": "phase 137",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-10T17:29:52.503Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 138,
+      "milestone": 9,
+      "name": "phase 138",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-10T17:30:07.641Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 139,
+      "milestone": 5,
+      "name": "phase 139",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-10T20:39:02.095Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 140,
+      "milestone": 9,
+      "name": "phase 140",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-11T15:52:12.682Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 141,
+      "milestone": 9,
+      "name": "phase 141",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-12T14:50:58.947Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 142,
+      "milestone": 5,
+      "name": "phase 142",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-13T05:09:47.774Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 143,
+      "milestone": 5,
+      "name": "phase 143",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-13T05:09:53.218Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 144,
+      "milestone": 9,
+      "name": "phase 144",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-13T11:06:34.014Z",
+      "status": "complete"
+    },
+    {
+      "type": "milestone",
+      "number": 10,
+      "name": "milestone 10",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-16T10:17:16.395Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-core-hooks"
+    },
+    {
+      "type": "milestone",
+      "number": 11,
+      "name": "milestone 11",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-16T10:17:29.222Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-knowledge"
+    },
+    {
+      "type": "phase",
+      "number": 145,
+      "milestone": 10,
+      "name": "phase 145",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-16T10:18:00.324Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-core-hooks"
+    },
+    {
+      "type": "phase",
+      "number": 146,
+      "milestone": 10,
+      "name": "phase 146",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-16T10:18:17.070Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-core-hooks"
+    },
+    {
+      "type": "phase",
+      "number": 147,
+      "milestone": 10,
+      "name": "phase 147",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-16T10:18:33.631Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-core-hooks"
+    },
+    {
+      "type": "phase",
+      "number": 148,
+      "milestone": 10,
+      "name": "phase 148",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-16T10:18:50.290Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-core-hooks"
+    },
+    {
+      "type": "phase",
+      "number": 149,
+      "milestone": 10,
+      "name": "phase 149",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-16T10:19:06.902Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-core-hooks"
+    },
+    {
+      "type": "phase",
+      "number": 150,
+      "milestone": 10,
+      "name": "phase 150",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-16T10:19:23.096Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-core-hooks"
+    },
+    {
+      "type": "phase",
+      "number": 151,
+      "milestone": 10,
+      "name": "phase 151",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-16T10:19:39.193Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-core-hooks"
+    },
+    {
+      "type": "phase",
+      "number": 152,
+      "milestone": 10,
+      "name": "phase 152",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-16T10:19:55.080Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-core-hooks"
+    },
+    {
+      "type": "phase",
+      "number": 153,
+      "milestone": 10,
+      "name": "phase 153",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-16T10:24:00.849Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-core-hooks"
+    },
+    {
+      "type": "phase",
+      "number": 154,
+      "milestone": 11,
+      "name": "phase 154",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-16T10:24:33.605Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-knowledge"
+    },
+    {
+      "type": "phase",
+      "number": 155,
+      "milestone": 11,
+      "name": "phase 155",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-16T10:24:54.275Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-knowledge"
+    },
+    {
+      "type": "phase",
+      "number": 156,
+      "milestone": 11,
+      "name": "phase 156",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-16T10:25:14.811Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-knowledge"
+    },
+    {
+      "type": "phase",
+      "number": 157,
+      "milestone": 11,
+      "name": "phase 157",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-16T10:25:37.522Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-knowledge"
+    },
+    {
+      "type": "phase",
+      "number": 158,
+      "milestone": 11,
+      "name": "phase 158",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-16T10:26:00.007Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-knowledge"
+    },
+    {
+      "type": "phase",
+      "number": 159,
+      "milestone": 11,
+      "name": "phase 159",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-16T10:26:20.427Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-knowledge"
+    },
+    {
+      "type": "phase",
+      "number": 160,
+      "milestone": 11,
+      "name": "phase 160",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-16T10:26:40.219Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-knowledge"
+    },
+    {
+      "type": "phase",
+      "number": 161,
+      "milestone": 11,
+      "name": "phase 161",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-16T10:27:00.924Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-knowledge"
+    },
+    {
+      "type": "phase",
+      "number": 162,
+      "milestone": 11,
+      "name": "phase 162",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-16T10:27:20.438Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-knowledge"
+    },
+    {
+      "type": "phase",
+      "number": 163,
+      "milestone": 11,
+      "name": "phase 163",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-16T10:27:44.049Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-knowledge"
+    },
+    {
+      "type": "phase",
+      "number": 164,
+      "milestone": 11,
+      "name": "phase 164",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-16T10:28:04.597Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-knowledge"
+    },
+    {
+      "type": "milestone",
+      "number": 12,
+      "name": "milestone 12",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-16T11:48:50.627Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 165,
+      "milestone": 12,
+      "name": "phase 165",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-16T11:49:22.915Z",
+      "status": "complete",
+      "feature_branch": "feature/dictation-per-org"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-17-fix-44341",
+      "name": "fix 2026-11-17-fix-44341",
+      "owner": "owner@example.com",
+      "branch": "develop",
+      "claimed_at": "2026-11-17T07:35:12.520Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-17-fix-73841",
+      "name": "fix 2026-11-17-fix-73841",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-17T11:43:04.046Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-17-fix-25362",
+      "name": "fix 2026-11-17-fix-25362",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-17T11:52:38.216Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-17-fix-59344",
+      "name": "fix 2026-11-17-fix-59344",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-17T12:11:18.902Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-17-fix-85690",
+      "name": "fix 2026-11-17-fix-85690",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-17T13:09:53.534Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-17-fix-6624",
+      "name": "fix 2026-11-17-fix-6624",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-17T13:30:30.939Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-19-fix-48105",
+      "name": "fix 2026-11-19-fix-48105",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-19T06:34:18.317Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-19-fix-42155",
+      "name": "fix 2026-11-19-fix-42155",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-19T06:46:31.685Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-19-fix-37983",
+      "name": "fix 2026-11-19-fix-37983",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-19T06:54:38.966Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-19-fix-81349",
+      "name": "fix 2026-11-19-fix-81349",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-19T07:18:14.471Z",
+      "status": "active"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-19-fix-13416",
+      "name": "fix 2026-11-19-fix-13416",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-19T07:34:06.927Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-19-fix-22418",
+      "name": "fix 2026-11-19-fix-22418",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-19T07:51:33.134Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-19-fix-27436",
+      "name": "fix 2026-11-19-fix-27436",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-19T08:25:30.109Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-19-fix-46337",
+      "name": "fix 2026-11-19-fix-46337",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-19T08:36:26.200Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-19-fix-65521",
+      "name": "fix 2026-11-19-fix-65521",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-19T10:20:44.873Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-19-fix-5261",
+      "name": "fix 2026-11-19-fix-5261",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-19T10:23:12.734Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-19-fix-865",
+      "name": "fix 2026-11-19-fix-865",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-19T10:30:20.844Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-19-fix-11075",
+      "name": "fix 2026-11-19-fix-11075",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-19T19:30:56.866Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-20-fix-18473",
+      "name": "fix 2026-11-20-fix-18473",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-20T02:38:08.555Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-20-fix-96970",
+      "name": "fix 2026-11-20-fix-96970",
+      "owner": "owner@example.com",
+      "branch": "develop",
+      "claimed_at": "2026-11-20T08:36:03.908Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-20-fix-72374",
+      "name": "fix 2026-11-20-fix-72374",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-20T09:11:09.587Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-20-fix-86157",
+      "name": "fix 2026-11-20-fix-86157",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-20T09:20:33.454Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-20-fix-40803",
+      "name": "fix 2026-11-20-fix-40803",
+      "owner": "owner@example.com",
+      "branch": "develop",
+      "claimed_at": "2026-11-20T10:04:02.199Z",
+      "status": "complete"
+    },
+    {
+      "type": "milestone",
+      "number": 13,
+      "name": "milestone 13",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-20T11:31:58.221Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 166,
+      "milestone": 13,
+      "name": "phase 166",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-20T11:32:19.416Z",
+      "status": "complete",
+      "feature_branch": "feature/brain-grid"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-20-fix-31572",
+      "name": "fix 2026-11-20-fix-31572",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-20T17:39:07.423Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 167,
+      "milestone": 5,
+      "name": "phase 167",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-20T17:57:50.064Z",
+      "status": "active",
+      "feature_branch": "feature/tribal-graph-queries"
+    },
+    {
+      "type": "phase",
+      "number": 168,
+      "milestone": 5,
+      "name": "phase 168",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-20T21:48:21.581Z",
+      "status": "active",
+      "feature_branch": "feature/tribal-graph"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-21-fix-93979",
+      "name": "fix 2026-11-21-fix-93979",
+      "owner": "owner@example.com",
+      "branch": "develop",
+      "claimed_at": "2026-11-21T02:50:28.149Z",
+      "status": "complete"
+    },
+    {
+      "type": "milestone",
+      "number": 14,
+      "name": "milestone 14",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-21T12:27:58.693Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 169,
+      "milestone": 14,
+      "name": "phase 169",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-21T12:28:24.447Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-pack-studio"
+    },
+    {
+      "type": "phase",
+      "number": 170,
+      "milestone": 14,
+      "name": "phase 170",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-21T12:29:14.490Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-pack-studio"
+    },
+    {
+      "type": "phase",
+      "number": 171,
+      "milestone": 14,
+      "name": "phase 171",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-21T12:29:42.621Z",
+      "status": "complete",
+      "feature_branch": "feature/mueller-coating-pack"
+    },
+    {
+      "type": "phase",
+      "number": 172,
+      "milestone": 14,
+      "name": "phase 172",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-21T12:29:54.410Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-pack-studio"
+    },
+    {
+      "type": "phase",
+      "number": 173,
+      "milestone": 14,
+      "name": "phase 173",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-21T12:30:10.623Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-pack-studio"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-21-fix-40010",
+      "name": "fix 2026-11-21-fix-40010",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-21T17:01:16.992Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 174,
+      "milestone": 6,
+      "name": "phase 174",
+      "owner": "teammate@example.com",
+      "branch": "develop",
+      "claimed_at": "2026-11-23T10:35:35.947Z",
+      "status": "complete",
+      "feature_branch": "feature/174-person-workspace"
+    },
+    {
+      "type": "phase",
+      "number": 175,
+      "milestone": 14,
+      "name": "phase 175",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-23T10:35:39.815Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-meaningful-time"
+    },
+    {
+      "type": "phase",
+      "number": 176,
+      "milestone": 14,
+      "name": "phase 176",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-23T10:44:11.486Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-links-text"
+    },
+    {
+      "type": "phase",
+      "number": 177,
+      "milestone": 14,
+      "name": "phase 177",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-23T12:05:08.537Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 178,
+      "milestone": 14,
+      "name": "phase 178",
+      "owner": "teammate@example.com",
+      "branch": "develop",
+      "claimed_at": "2026-11-23T13:23:24.047Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 179,
+      "milestone": 14,
+      "name": "phase 179",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-24T01:02:24.883Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 180,
+      "milestone": 14,
+      "name": "phase 180",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-24T01:29:14.982Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 181,
+      "milestone": 14,
+      "name": "phase 181",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-24T01:57:57.777Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 182,
+      "milestone": 14,
+      "name": "phase 182",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-24T02:55:28.590Z",
+      "status": "complete",
+      "feature_branch": "feature/halo-autoupdate"
+    },
+    {
+      "type": "phase",
+      "number": 183,
+      "milestone": 14,
+      "name": "phase 183",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-24T08:49:42.383Z",
+      "status": "complete",
+      "feature_branch": "feature/org-user-auto"
+    },
+    {
+      "type": "phase",
+      "number": 184,
+      "milestone": 14,
+      "name": "phase 184",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-24T11:31:38.274Z",
+      "status": "complete",
+      "feature_branch": "feature/astro-per-org"
+    },
+    {
+      "type": "phase",
+      "number": 185,
+      "milestone": 14,
+      "name": "phase 185",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-24T13:04:54.405Z",
+      "status": "complete",
+      "feature_branch": "feature/tribal-name-code"
+    },
+    {
+      "type": "phase",
+      "number": 186,
+      "milestone": 14,
+      "name": "phase 186",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-24T15:46:58.556Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-25-fix-5487",
+      "name": "fix 2026-11-25-fix-5487",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-25T13:19:33.444Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 187,
+      "milestone": 14,
+      "name": "phase 187",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-25T23:23:13.589Z",
+      "status": "complete",
+      "feature_branch": "feature/phone-app-push"
+    },
+    {
+      "type": "phase",
+      "number": 188,
+      "milestone": 14,
+      "name": "phase 188",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-25T23:23:47.592Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 189,
+      "milestone": 14,
+      "name": "phase 189",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-25T23:39:48.607Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 190,
+      "milestone": 14,
+      "name": "phase 190",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-25T23:39:56.056Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 191,
+      "milestone": 14,
+      "name": "phase 191",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-25T23:40:04.416Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 192,
+      "milestone": 14,
+      "name": "phase 192",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-25T23:40:10.593Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 193,
+      "milestone": 14,
+      "name": "phase 193",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-26T00:30:03.146Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-26-fix-6982",
+      "name": "fix 2026-11-26-fix-6982",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-26T17:30:32.936Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 194,
+      "milestone": 14,
+      "name": "phase 194",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-27T01:15:09.345Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 195,
+      "milestone": 14,
+      "name": "phase 195",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-27T01:24:53.982Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 196,
+      "milestone": 14,
+      "name": "phase 196",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-27T01:25:02.463Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 197,
+      "milestone": 14,
+      "name": "phase 197",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-27T01:25:09.331Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 198,
+      "milestone": 14,
+      "name": "phase 198",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-27T02:04:51.424Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 199,
+      "milestone": 14,
+      "name": "phase 199",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-27T02:37:02.842Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 200,
+      "milestone": 14,
+      "name": "phase 200",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-27T03:42:31.067Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 201,
+      "milestone": 14,
+      "name": "phase 201",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-27T04:50:04.428Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-27-fix-6609",
+      "name": "fix 2026-11-27-fix-6609",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-27T16:28:54.122Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 202,
+      "milestone": 14,
+      "name": "phase 202",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-28T04:57:52.240Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 203,
+      "milestone": 14,
+      "name": "phase 203",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-28T05:17:14.169Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 204,
+      "milestone": 14,
+      "name": "phase 204",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-28T05:17:22.923Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 205,
+      "milestone": 14,
+      "name": "phase 205",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-28T05:17:30.506Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 206,
+      "milestone": 14,
+      "name": "phase 206",
+      "owner": "owner@example.com",
+      "branch": "develop",
+      "claimed_at": "2026-11-29T08:39:29.270Z",
+      "status": "complete",
+      "feature_branch": "feature/sandboxes"
+    },
+    {
+      "type": "phase",
+      "number": 207,
+      "milestone": 14,
+      "name": "phase 207",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-29T09:36:22.057Z",
+      "status": "complete",
+      "feature_branch": "feature/sandboxes"
+    },
+    {
+      "type": "fix",
+      "id": "2026-11-29-fix-53689",
+      "name": "fix 2026-11-29-fix-53689",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-29T21:40:33.941Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 208,
+      "milestone": 14,
+      "name": "phase 208",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-30T13:47:51.334Z",
+      "status": "complete",
+      "feature_branch": "feature/kit-live-feed"
+    },
+    {
+      "type": "phase",
+      "number": 209,
+      "milestone": 14,
+      "name": "phase 209",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-11-30T14:14:27.634Z",
+      "status": "complete",
+      "feature_branch": "feature/orbit-pick-org-coworker"
+    },
+    {
+      "type": "phase",
+      "number": 210,
+      "milestone": 15,
+      "name": "phase 210",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-01T17:12:08.224Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 211,
+      "milestone": 14,
+      "name": "phase 211",
+      "owner": "owner@example.com",
+      "branch": "develop",
+      "claimed_at": "2026-12-01T20:24:39.155Z",
+      "status": "complete",
+      "feature_branch": "feature/brain-tags"
+    },
+    {
+      "type": "phase",
+      "number": 212,
+      "milestone": 15,
+      "name": "phase 212",
+      "owner": "teammate@example.com",
+      "branch": "develop",
+      "claimed_at": "2026-12-02T01:39:31.513Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-02-fix-27869",
+      "name": "fix 2026-12-02-fix-27869",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-02T05:37:51.109Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 213,
+      "milestone": 14,
+      "name": "phase 213",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-03T14:42:11.141Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 214,
+      "milestone": 14,
+      "name": "phase 214",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-03T15:15:21.372Z",
+      "status": "active",
+      "feature_branch": "feature/one-route"
+    },
+    {
+      "type": "phase",
+      "number": 215,
+      "milestone": 14,
+      "name": "phase 215",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-03T15:15:28.491Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 216,
+      "milestone": 14,
+      "name": "phase 216",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-03T15:15:35.992Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 217,
+      "milestone": 14,
+      "name": "phase 217",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-03T15:15:43.261Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 218,
+      "milestone": 14,
+      "name": "phase 218",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-03T15:15:50.667Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 219,
+      "milestone": 14,
+      "name": "phase 219",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-03T15:15:57.986Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 220,
+      "milestone": 14,
+      "name": "phase 220",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-03T15:16:05.799Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 221,
+      "milestone": 14,
+      "name": "phase 221",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-03T15:16:14.038Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 222,
+      "milestone": 15,
+      "name": "phase 222",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-03T16:13:14.631Z",
+      "status": "active"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-03-fix-46424",
+      "name": "fix 2026-12-03-fix-46424",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-03T16:46:11.031Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 223,
+      "milestone": 14,
+      "name": "phase 223",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-03T17:03:44.493Z",
+      "status": "active"
+    },
+    {
+      "type": "milestone",
+      "number": 15,
+      "name": "milestone 15",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-03T21:45:41.642Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 225,
+      "milestone": 15,
+      "name": "phase 225",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-03T23:01:39.751Z",
+      "status": "active"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-04-fix-10724",
+      "name": "fix 2026-12-04-fix-10724",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-04T01:49:02.774Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-04-fix-85279",
+      "name": "fix 2026-12-04-fix-85279",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-04T02:57:27.988Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-04-fix-41660",
+      "name": "fix 2026-12-04-fix-41660",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-04T03:33:21.378Z",
+      "status": "active"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-04-fix-48355",
+      "name": "fix 2026-12-04-fix-48355",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-04T03:43:53.245Z",
+      "status": "active"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-05-fix-16935",
+      "name": "fix 2026-12-05-fix-16935",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-05T08:48:21.934Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-05-fix-74261",
+      "name": "fix 2026-12-05-fix-74261",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-05T11:12:14.228Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-05-fix-29580",
+      "name": "fix 2026-12-05-fix-29580",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-05T12:04:49.119Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-05-fix-9092",
+      "name": "fix 2026-12-05-fix-9092",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-05T12:04:55.595Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-05-fix-57594",
+      "name": "fix 2026-12-05-fix-57594",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-05T12:05:03.744Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-05-fix-47386",
+      "name": "fix 2026-12-05-fix-47386",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-05T12:05:10.461Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-05-fix-54572",
+      "name": "fix 2026-12-05-fix-54572",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-05T12:12:39.704Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-05-fix-39189",
+      "name": "fix 2026-12-05-fix-39189",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-05T12:20:46.862Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-05-fix-49292",
+      "name": "fix 2026-12-05-fix-49292",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-05T12:21:32.602Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-05-fix-15653",
+      "name": "fix 2026-12-05-fix-15653",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-05T12:21:53.615Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-05-fix-74770",
+      "name": "fix 2026-12-05-fix-74770",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-05T12:37:39.736Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-05-fix-47838",
+      "name": "fix 2026-12-05-fix-47838",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-05T12:48:18.750Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-05-fix-14412",
+      "name": "fix 2026-12-05-fix-14412",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-05T13:00:44.386Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-05-fix-83698",
+      "name": "fix 2026-12-05-fix-83698",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-05T14:17:39.659Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-06-fix-36455",
+      "name": "fix 2026-12-06-fix-36455",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-06T14:17:24.219Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-06-fix-89297",
+      "name": "fix 2026-12-06-fix-89297",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-06T21:50:22.585Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-06-fix-97620",
+      "name": "fix 2026-12-06-fix-97620",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-06T21:58:32.951Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-07-fix-32421",
+      "name": "fix 2026-12-07-fix-32421",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-07T10:04:48.276Z",
+      "status": "active"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-07-fix-75352",
+      "name": "fix 2026-12-07-fix-75352",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-07T10:23:18.311Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-07-fix-43461",
+      "name": "fix 2026-12-07-fix-43461",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-07T10:23:26.385Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-07-fix-430",
+      "name": "fix 2026-12-07-fix-430",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-07T10:23:55.994Z",
+      "status": "complete"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-07-fix-2266",
+      "name": "fix 2026-12-07-fix-2266",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-07T11:37:59.137Z",
+      "status": "complete"
+    },
+    {
+      "type": "phase",
+      "number": 226,
+      "milestone": 15,
+      "name": "phase 226",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-08T05:58:22.085Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 227,
+      "milestone": 15,
+      "name": "",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-08T06:00:08.564Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 228,
+      "milestone": 15,
+      "name": "",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-08T06:00:22.650Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 229,
+      "milestone": 15,
+      "name": "",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-08T06:00:36.099Z",
+      "status": "active"
+    },
+    {
+      "type": "phase",
+      "number": 230,
+      "milestone": 15,
+      "name": "phase 230",
+      "owner": "owner@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-08T06:00:52.781Z",
+      "status": "active",
+      "feature_branch": "feature/coworker-brain-folders"
+    },
+    {
+      "type": "fix",
+      "id": "2026-12-08-fix-91254",
+      "name": "fix 2026-12-08-fix-91254",
+      "owner": "teammate@example.com",
+      "branch": "feature/x",
+      "claimed_at": "2026-12-08T16:05:51.584Z",
+      "status": "active"
+    }
+  ]
+}

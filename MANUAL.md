@@ -1025,6 +1025,29 @@ The registry is the single source of truth: with no remote (or before `ac regist
 a claim **refuses with an actionable hint** rather than allocating a local number that
 could later collide — set up an `origin` and run `ac registry init` first.
 
+### Clearing stale claims: `ac registry reconcile`
+
+`ac registry reconcile` makes the registry match what the repo shows. A plain run changes
+nothing: it prints the plan. `--apply` writes it as one normal commit on the registry branch
+(never a force-push); `--json` gives the plan as data. With the registry unreachable it
+refuses and changes nothing.
+
+- **Retired on proof, no flag needed:** a phase claim whose folder is archived under
+  `.astrocode/milestones/<m>/phases/` or that the roadmap marks complete (it records the
+  milestone it was archived under), and a fix claim that is accepted or rejected in
+  `fixes.json` or archived under `.astrocode/fixes/archive/`. An old milestone claim closes
+  once none of its phase claims is still active.
+- **Listed, changed only when you name it:** `--abandon <n,…>` (no folder anywhere),
+  `--retire <n,…>` (live folder with a verdict), `--abandon-fix <id,…>` (no record anywhere),
+  with `--reason "…"` for an abandon. A name that is not eligible stops the whole `--apply`.
+- **Reported, never changed:** roadmap-vs-registry milestone drift and claims missing from
+  the roadmap. A phase still in the current roadmap is never touched.
+- **Duplicate ADR numbers** are listed with both decisions; `--renumber-adr <file|id>`
+  (repeatable) moves the one you name through `ac decision renumber`. That edits the working
+  tree, so commit those files yourself.
+
+An abandoned or retired number is never handed out again: nothing is deleted from the registry.
+
 > **Never hand-edit `.astrocode/roadmap.json`, `state.json`, or the registry.** Editing
 > them desynchronises the claim ledger and the corruption surfaces later, on someone
 > else's branch. `ROADMAP.md` is **generated** — edits to it are overwritten; use
@@ -1686,7 +1709,7 @@ ac principles list|show … --no-sync # read-only: skip the git sync entirely �
 ac models balanced             # per-role model tier + reasoning depth, in one switch
 ac config set models.executor opus
 ac stats                       # token usage (fresh vs cheap cache reads) + wall-clock
-ac registry init|show          # the shared numbering registry
+ac registry init|show|reconcile # the shared numbering registry (reconcile retires stale claims)
 ac canon pull|push             # the shared conventions + decisions
 ac decision add "<t>" --why …  # append an ADR-lite decision (shared)
 ac agents-md                   # refresh the astro-code block in AGENTS.md

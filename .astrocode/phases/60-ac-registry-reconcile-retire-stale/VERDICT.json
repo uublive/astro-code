@@ -1,0 +1,226 @@
+{
+  "version": 1,
+  "run": 1,
+  "mode": "full",
+  "reason": "no saved verdict",
+  "broad": false,
+  "commit": "905153d1b4822aca75028a6f774053a5aa607fb4",
+  "criteria_sha": "sha256:249b5d1a76d72d3d0c864beb2fd28e03bf6c895c6256c531b603dbf8c173eead",
+  "at": "2026-12-08T17:42:31.429Z",
+  "base": {
+    "run": 1,
+    "commit": "905153d1b4822aca75028a6f774053a5aa607fb4",
+    "fast": true
+  },
+  "fast": {
+    "mode": "milestone",
+    "tests": [
+      "tests/adr_cli.test.mjs",
+      "tests/adr_e2e.test.mjs",
+      "tests/adrdupes.test.mjs",
+      "tests/agent_tools.test.mjs",
+      "tests/backlog_cli.test.mjs",
+      "tests/backlog_drain.test.mjs",
+      "tests/branch_scope_e2e.test.mjs",
+      "tests/brand.test.mjs",
+      "tests/calibrate_cli.test.mjs",
+      "tests/calibrate_docs.test.mjs",
+      "tests/calibrate_e2e.test.mjs",
+      "tests/canon.test.mjs",
+      "tests/canon_guard.test.mjs",
+      "tests/capture_cli.test.mjs",
+      "tests/challenge.test.mjs",
+      "tests/claimproof.test.mjs",
+      "tests/cli.test.mjs",
+      "tests/contracts.test.mjs",
+      "tests/debt.test.mjs",
+      "tests/debt_cli.test.mjs",
+      "tests/decision_revisions.test.mjs",
+      "tests/defer_cli.test.mjs",
+      "tests/deferred_status.test.mjs",
+      "tests/doctor_cli.test.mjs",
+      "tests/doctor_leanctx.test.mjs",
+      "tests/effort.test.mjs",
+      "tests/evidence_cli.test.mjs",
+      "tests/fix_canon_collision_fixes.test.mjs",
+      "tests/fix_canon_pull_prose.test.mjs",
+      "tests/fix_install_other_checkout.test.mjs",
+      "tests/fix_mods_bare_ac.test.mjs",
+      "tests/fix_mutate_go_subdir.test.mjs",
+      "tests/fix_replan_stamped_ids.test.mjs",
+      "tests/fix_status_sibling_milestone.test.mjs",
+      "tests/fixes.test.mjs",
+      "tests/fixtures.test.mjs",
+      "tests/flags.test.mjs",
+      "tests/fleet.test.mjs",
+      "tests/flow.test.mjs",
+      "tests/flow_cli.test.mjs",
+      "tests/flow_full_check_pending.test.mjs",
+      "tests/flow_link_cli.test.mjs",
+      "tests/flowlink.test.mjs",
+      "tests/forge_standalone.test.mjs",
+      "tests/full_check_pending_band.test.mjs",
+      "tests/fullcheck_docs.test.mjs",
+      "tests/heavy_cli.test.mjs",
+      "tests/heavy_docs.test.mjs",
+      "tests/hooks-update.test.mjs",
+      "tests/hooks_principles.test.mjs",
+      "tests/hostile-env.test.mjs",
+      "tests/install_cursor.test.mjs",
+      "tests/kit_convert.test.mjs",
+      "tests/kit_source_command.test.mjs",
+      "tests/local_model.test.mjs",
+      "tests/milestone_deferred.test.mjs",
+      "tests/milestone_fullcheck_cli.test.mjs",
+      "tests/milestone_lifecycle.test.mjs",
+      "tests/milestone_registry_sync.test.mjs",
+      "tests/mine_cli.test.mjs",
+      "tests/mods_cli.test.mjs",
+      "tests/mods_feed.test.mjs",
+      "tests/mods_lifecycle.test.mjs",
+      "tests/mods_live_capture.test.mjs",
+      "tests/mods_plugin.test.mjs",
+      "tests/mutate_budget.test.mjs",
+      "tests/mutate_cli.test.mjs",
+      "tests/mutate_cli_quiet.test.mjs",
+      "tests/mutate_docs.test.mjs",
+      "tests/mutate_flaky.test.mjs",
+      "tests/mutate_real.test.mjs",
+      "tests/mutate_survivors.test.mjs",
+      "tests/mutate_triage.test.mjs",
+      "tests/notes.test.mjs",
+      "tests/opencode.test.mjs",
+      "tests/phase_milestone.test.mjs",
+      "tests/principle_capture.test.mjs",
+      "tests/principles_behaviour_guards.test.mjs",
+      "tests/principles_cli.test.mjs",
+      "tests/principles_contract.test.mjs",
+      "tests/principles_nosync_cli.test.mjs",
+      "tests/principles_promote.test.mjs",
+      "tests/principles_retrieval_cli.test.mjs",
+      "tests/principles_review.test.mjs",
+      "tests/principles_review_cli.test.mjs",
+      "tests/principles_sync_cli.test.mjs",
+      "tests/reconcile_engine.test.mjs",
+      "tests/reconcile_plan.test.mjs",
+      "tests/reconcile_scenario.test.mjs",
+      "tests/reconcileview.test.mjs",
+      "tests/registry.test.mjs",
+      "tests/registry_reconcile.test.mjs",
+      "tests/registry_reconcile_adr.test.mjs",
+      "tests/registry_reconcile_claims.test.mjs",
+      "tests/registry_reconcile_write.test.mjs",
+      "tests/registry_subdir.test.mjs",
+      "tests/setup_cli.test.mjs",
+      "tests/slow_suite_cli.test.mjs",
+      "tests/status_json.test.mjs",
+      "tests/statusline.test.mjs",
+      "tests/statusline_gauges.test.mjs",
+      "tests/suite_cli.test.mjs",
+      "tests/team_phases.test.mjs",
+      "tests/tune.test.mjs",
+      "tests/user_role_defaults.test.mjs",
+      "tests/verdict_cheap_cli.test.mjs",
+      "tests/verdict_cli.test.mjs",
+      "tests/verdict_history_cli.test.mjs",
+      "tests/verdict_targeted_cli.test.mjs",
+      "tests/verdict_targeted_e2e.test.mjs",
+      "tests/verify_fast_cli.test.mjs",
+      "tests/verify_speed_docs.test.mjs",
+      "tests/waves.test.mjs"
+    ],
+    "command": "node --test 'tests/adr_cli.test.mjs' 'tests/adr_e2e.test.mjs' 'tests/adrdupes.test.mjs' 'tests/agent_tools.test.mjs' 'tests/backlog_cli.test.mjs' 'tests/backlog_drain.test.mjs' 'tests/branch_scope_e2e.test.mjs' 'tests/brand.test.mjs' 'tests/calibrate_cli.test.mjs' 'tests/calibrate_docs.test.mjs' 'tests/calibrate_e2e.test.mjs' 'tests/canon.test.mjs' 'tests/canon_guard.test.mjs' 'tests/capture_cli.test.mjs' 'tests/challenge.test.mjs' 'tests/claimproof.test.mjs' 'tests/cli.test.mjs' 'tests/contracts.test.mjs' 'tests/debt.test.mjs' 'tests/debt_cli.test.mjs' 'tests/decision_revisions.test.mjs' 'tests/defer_cli.test.mjs' 'tests/deferred_status.test.mjs' 'tests/doctor_cli.test.mjs' 'tests/doctor_leanctx.test.mjs' 'tests/effort.test.mjs' 'tests/evidence_cli.test.mjs' 'tests/fix_canon_collision_fixes.test.mjs' 'tests/fix_canon_pull_prose.test.mjs' 'tests/fix_install_other_checkout.test.mjs' 'tests/fix_mods_bare_ac.test.mjs' 'tests/fix_mutate_go_subdir.test.mjs' 'tests/fix_replan_stamped_ids.test.mjs' 'tests/fix_status_sibling_milestone.test.mjs' 'tests/fixes.test.mjs' 'tests/fixtures.test.mjs' 'tests/flags.test.mjs' 'tests/fleet.test.mjs' 'tests/flow.test.mjs' 'tests/flow_cli.test.mjs' 'tests/flow_full_check_pending.test.mjs' 'tests/flow_link_cli.test.mjs' 'tests/flowlink.test.mjs' 'tests/forge_standalone.test.mjs' 'tests/full_check_pending_band.test.mjs' 'tests/fullcheck_docs.test.mjs' 'tests/heavy_cli.test.mjs' 'tests/heavy_docs.test.mjs' 'tests/hooks-update.test.mjs' 'tests/hooks_principles.test.mjs' 'tests/hostile-env.test.mjs' 'tests/install_cursor.test.mjs' 'tests/kit_convert.test.mjs' 'tests/kit_source_command.test.mjs' 'tests/local_model.test.mjs' 'tests/milestone_deferred.test.mjs' 'tests/milestone_fullcheck_cli.test.mjs' 'tests/milestone_lifecycle.test.mjs' 'tests/milestone_registry_sync.test.mjs' 'tests/mine_cli.test.mjs' 'tests/mods_cli.test.mjs' 'tests/mods_feed.test.mjs' 'tests/mods_lifecycle.test.mjs' 'tests/mods_live_capture.test.mjs' 'tests/mods_plugin.test.mjs' 'tests/mutate_budget.test.mjs' 'tests/mutate_cli.test.mjs' 'tests/mutate_cli_quiet.test.mjs' 'tests/mutate_docs.test.mjs' 'tests/mutate_flaky.test.mjs' 'tests/mutate_real.test.mjs' 'tests/mutate_survivors.test.mjs' 'tests/mutate_triage.test.mjs' 'tests/notes.test.mjs' 'tests/opencode.test.mjs' 'tests/phase_milestone.test.mjs' 'tests/principle_capture.test.mjs' 'tests/principles_behaviour_guards.test.mjs' 'tests/principles_cli.test.mjs' 'tests/principles_contract.test.mjs' 'tests/principles_nosync_cli.test.mjs' 'tests/principles_promote.test.mjs' 'tests/principles_retrieval_cli.test.mjs' 'tests/principles_review.test.mjs' 'tests/principles_review_cli.test.mjs' 'tests/principles_sync_cli.test.mjs' 'tests/reconcile_engine.test.mjs' 'tests/reconcile_plan.test.mjs' 'tests/reconcile_scenario.test.mjs' 'tests/reconcileview.test.mjs' 'tests/registry.test.mjs' 'tests/registry_reconcile.test.mjs' 'tests/registry_reconcile_adr.test.mjs' 'tests/registry_reconcile_claims.test.mjs' 'tests/registry_reconcile_write.test.mjs' 'tests/registry_subdir.test.mjs' 'tests/setup_cli.test.mjs' 'tests/slow_suite_cli.test.mjs' 'tests/status_json.test.mjs' 'tests/statusline.test.mjs' 'tests/statusline_gauges.test.mjs' 'tests/suite_cli.test.mjs' 'tests/team_phases.test.mjs' 'tests/tune.test.mjs' 'tests/user_role_defaults.test.mjs' 'tests/verdict_cheap_cli.test.mjs' 'tests/verdict_cli.test.mjs' 'tests/verdict_history_cli.test.mjs' 'tests/verdict_targeted_cli.test.mjs' 'tests/verdict_targeted_e2e.test.mjs' 'tests/verify_fast_cli.test.mjs' 'tests/verify_speed_docs.test.mjs' 'tests/waves.test.mjs'",
+    "receipt": {
+      "key": "f38a79b5a13158dac09921d00bb9f92dd5915aca933066f7bd94c13112d24b5b",
+      "commit": "905153d1b4822aca75028a6f774053a5aa607fb4",
+      "exit": 0
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C2",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C3",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C4",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C5",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C6",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C7",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C8",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C9",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C10",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C11",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C12",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C13",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C14",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C15",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C16",
+      "status": "passed",
+      "evidence": "observed"
+    },
+    {
+      "id": "C17",
+      "status": "passed",
+      "evidence": "observed"
+    }
+  ]
+}
