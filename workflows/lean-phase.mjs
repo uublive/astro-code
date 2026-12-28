@@ -6,6 +6,10 @@
 //   Workflow({ scriptPath: "<astro-code>/workflows/lean-phase.mjs",
 //              args: { root, phase, goal, models, reasoning, risk } })
 //
+// `risk: 'small'` (a human-confirmed level) runs builder, targeted tests and ONE short check of 2-3
+// outcomes by an agent that did not build: no criteria author, no verdict, no remediation. Any other
+// value is `risky`.
+//
 // Why a separate script and not a branch of execute-phase.mjs: a project that did not opt in must get
 // byte-identical agents and prompts (tests/plain_workflows_golden.test.mjs). Workflow scripts cannot
 // import, so the prompt text shared with execute-phase.mjs and plan-phase.mjs (OBEY, the git-safety and
@@ -31,7 +35,7 @@ const { root, phase: phaseSlug, goal = '(see PROJECT.md)' } = input
 const baseModels = input.models || {}
 const baseReasoning = input.reasoning || {}
 if (!root || !phaseSlug) throw new Error('lean-phase requires args { root, phase }')
-const risk = 'risky'
+const risk = input.risk === 'small' ? 'small' : 'risky'
 const phaseNum = (phaseSlug.match(/^(\d+)/) || [])[1] || phaseSlug
 const dir = `${root}/.astrocode/phases/${phaseSlug}`
 
@@ -185,6 +189,33 @@ const REMEDIATE_SCHEMA = {
   required: ['headBefore', 'headAfter'],
 }
 
+const GATE_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  properties: { ranSuite: { type: 'boolean' }, passed: { type: 'boolean' }, testsRun: { type: 'integer' }, output: { type: 'string' } },
+  required: ['ranSuite', 'passed'],
+}
+const CHECK_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    passed: { type: 'boolean' },
+    criteria: {
+      type: 'array',
+      minItems: 2,
+      maxItems: 3,
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        properties: { id: { type: 'string' }, claim: { type: 'string' }, passed: { type: 'boolean' }, command: { type: 'string' }, output: { type: 'string' } },
+        required: ['passed'],
+      },
+    },
+    summary: { type: 'string' },
+  },
+  required: ['passed', 'criteria', 'summary'],
+}
+
 const outcome = { phase: phaseSlug, risk, tasks: [], committed: [], skipped: [], stoppedReason: null, verdict: null, check: null, lean: null }
 const stop = (reason, extra = {}) => ({ ...outcome, stoppedReason: reason, ...extra })
 
@@ -205,7 +236,7 @@ const todo = planTasks.filter((t) => !t.done)
 outcome.skipped = planTasks.filter((t) => t.done).map((t) => t.id)
 
 // ── Criteria (plan-blind, before the builder plans) ─────────────────────────────
-if (!found.criteriaCommitted) {
+if (risk === 'risky' && !found.criteriaCommitted) {
   phase('Criteria')
   await ask(
     `Author the pre-registered success criteria for phase "${phaseSlug}" (goal: ${goal}).\n` +
@@ -255,7 +286,7 @@ if (!found.planned || todo.length) {
       `When done, derive committed MECHANICALLY: for each task id run \`git log --oneline --fixed-strings --grep ` +
       `"(phase ${phaseNum} <taskId>)"\` and list the id only when it prints a line. Return tasks=[every task id of ` +
       `the plan you worked from], committed and a short summary.` + NOT_CHECKED + `\n` + TARGETED_ONLY +
-      OBEY + BAR + principlesFor('execute', 'executor') + CITE + NO_BROAD_STASH,
+      OBEY + (risk === 'risky' ? BAR : '') + principlesFor('execute', 'executor') + CITE + NO_BROAD_STASH,
     'lean:build', 'Build', 'astro-executor', builder, BUILD_SCHEMA,
   )
   if (!found.planned) {
@@ -279,6 +310,38 @@ if (audited.length) {
     log(`✖ no stamped commit for ${missing.join(', ')} — the phase is not built`)
     return stop('unstamped', { verdict: { passed: false, summary: `FAIL — no (phase ${phaseNum} tK) commit for ${missing.join(', ')}`, criteria: [] } })
   }
+}
+
+// ── Small: targeted tests, then one short independent check ─────────────────────
+// `check.passed` is always a boolean once either ran: `ac stats` reads it as the phase's verify result.
+if (risk === 'small') {
+  phase('Verify')
+  const gate = await mechanical(
+    `TARGETED TEST STEP for phase ${phaseSlug} in ${root}. Purely mechanical — do not fix or edit anything.\n` +
+      `Run \`ac suite targeted ${phaseSlug} --json\`. Only when its mode is "targeted", run the command it names and ` +
+      `report ranSuite=true, passed (true only if every test passed), testsRun (tests that actually executed) and, ` +
+      `on failure, output. In any other mode run NOTHING and report ranSuite=false, passed=true, testsRun=0: ` +
+      `never run the full suite.`,
+    'testgate', 'Verify', GATE_SCHEMA,
+  )
+  if (!gate || gate.passed !== true || (gate.ranSuite === true && !(gate.testsRun > 0))) {
+    const summary = `targeted tests red${gate && gate.output ? ` — ${String(gate.output).slice(0, 500)}` : gate ? '' : ' — the test step returned nothing'}`
+    log(`✖ ${summary}`)
+    return stop('tests-red', { check: { passed: false, criteria: [], summary } })
+  }
+  const v = await ask(
+    `SHORT CHECK of phase "${phaseSlug}" (goal: ${goal}) in ${root}. You did not build it.\n` +
+      `Pick the TWO or THREE most important observable outcomes of the goal and ${dir}/CONTEXT.md, and check ` +
+      `ONLY those, by running or inspecting the thing yourself: assume each fails until you saw it pass, and cite ` +
+      `the command and output. Do NOT read PLAN.md, and do not trust commit messages. Run no test suite: the ` +
+      `targeted tests already ran. Return passed (true only if every one holds), criteria (exactly those 2 or 3, ` +
+      `each with passed, command and output) and a short summary.` + OBEY + VERIFY_RULES,
+    'lean:check', 'Verify', 'astro-verifier', checker, CHECK_SCHEMA,
+  )
+  const criteria = (v && v.criteria) || []
+  const passed = !!v && v.passed === true && criteria.length >= 2 && criteria.every((c) => c.passed === true)
+  log(passed ? '✓ short check passed' : '✖ short check failed')
+  return stop(passed ? 'passed' : 'check-failed', { check: { passed, criteria, summary: (v && v.summary) || 'the short check returned nothing' } })
 }
 
 // ── Verify (risky): at most two verifier calls and one remediation per run ──────

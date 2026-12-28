@@ -36,6 +36,7 @@ Used by plan and execute. There is **no separate plan step**: one builder plans 
    - `no-progress`: the remediation committed nothing, so the re-check was not spent; stop.
    - `blocked`: serious criteria are unmet; name them and see **After the limit**.
    - `open-points`: verified with N open points; name each as `<criterion> → <fix id>`.
+   - `tests-red` or `check-failed` (small): name what failed and stop for the human.
    - `passed`: one line.
 4. Run `ac phase verify <n>` only when the result's `lean.verifiable` is true (risky), or the short
    check passed (small).
