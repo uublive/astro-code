@@ -1034,7 +1034,8 @@
       "owner": "matteo.alvazzi@gmail.com",
       "branch": "feature/lean-workflow-mode",
       "claimed_at": "2026-12-28T16:53:55.223Z",
-      "status": "active"
+      "status": "active",
+      "feature_branch": "feature/lean-workflow-mode"
     }
   ]
 }
