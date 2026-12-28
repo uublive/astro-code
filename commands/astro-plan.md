@@ -6,6 +6,10 @@ allowed-tools: Bash, Read, Write, Workflow, ToolSearch
 
 Plan phase `$ARGUMENTS` by running the parallel planning workflow.
 
+<!-- lean:start -->
+**Lean project only** (`ac config get workflow.mode` prints `"lean"`; a plain project skips this block). There is no separate plan step here: say so in
+**one line**, then follow section **Run** of `$(ac path templates)/lean.md` instead of the steps below.
+<!-- lean:end -->
 1. Resolve the project root (`ac path` is the framework; the project root is where
    `.astrocode/` lives — find it from the cwd). Resolve the phase slug from
    `ac roadmap list` (e.g. `03` → `03-payments`). Read the phase goal from

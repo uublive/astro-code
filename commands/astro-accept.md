@@ -23,6 +23,13 @@ human accepts. This is the **human gate** after `/astro-verify` (the AI gate).
    `deferred, still open: <fix id> — <criterion> (<title>)`. Say nothing when there is no
    `deferred_fixes` key. A deferred fix does not stop this accept (the human deferred it
    knowingly), but it blocks `ac milestone complete` until `ac fix accept <id>` closes it.
+<!-- lean:start -->
+**Lean project only** (`ac config get workflow.mode` prints `"lean"`; a plain project skips this block). **2d.** When `ac phase show <slug> --json` has an `open_points` key, state
+`N open points` and list each in **one line** (`<criterion> → <fix id> — <title>`) before the
+walkthrough, and say they block `ac milestone complete` until fixed or dropped. Relay the `open points`
+line `ac phase accept` prints in **one line**. Say nothing when there is no key. See section
+**After the limit** of `$(ac path templates)/lean.md`.
+<!-- lean:end -->
 3. Walk the user through it: for each criterion, state it plus **one line** on how to
    try it (the command to run, the URL to open, the thing to click) — not a
    re-explanation of what was built. Let them confirm each one. Use `AskUserQuestion`

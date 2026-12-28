@@ -8,6 +8,11 @@ Verify phase `$ARGUMENTS` — the **AI gate** (the human UAT gate is `/astro-acc
 
 1. Resolve the phase slug and read its goal from `.astrocode/phases/<slug>/` and the
    roadmap.
+<!-- lean:start -->
+**Lean project only** (`ac config get workflow.mode` prints `"lean"`; a plain project skips this block). Before you run any check below, follow
+section **Verify by hand** of `$(ac path templates)/lean.md`; where it differs from the steps below, it wins. When the limit
+is reached, report it in **one line** and stop.
+<!-- lean:end -->
 2. **Cheap pass first.** Run `ac verdict cheap <number>` (phase 54): it runs the suite through a
    reusable receipt plus each criterion's declared `Cheap:` command, and it can only fail a run,
    never pass one. When it reports any unmet criterion, **stop with a FAIL** that lists EVERY unmet
