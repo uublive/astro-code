@@ -237,6 +237,13 @@
       "note": "GitHub #170 (@luigi-lauro): https://github.com/uublive/astro-code/issues/170",
       "status": "open",
       "captured_at": "2026-11-09T12:49:55.344Z"
+    },
+    {
+      "id": "2026-12-28-drift-guard-a-test-that-fails-when-a",
+      "title": "Drift guard: a test that fails when a rule shared by the original and lean workflow scripts changes in only one of them",
+      "note": "workflows/lean-phase.mjs carries copies of prompt text from execute-phase.mjs and plan-phase.mjs (canon/OBEY, git safety, stamp rules, verifier contract, clerk prompts), because workflow scripts cannot import. Nothing warns when the copies drift. Do it after the lean vs original comparison, only if lean is kept as an option: dropped lean needs no guard, and lean as the only mode removes the copy. Deferred from phase 61; agreed by the owner 2026-12-28.",
+      "status": "open",
+      "captured_at": "2026-12-28T20:07:58.104Z"
     }
   ]
 }
