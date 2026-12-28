@@ -164,6 +164,7 @@ import { readAgentTools, updateAgentTools } from '../lib/agenttools.mjs';
 import { GAUGES, GAUGE_MODES, readGaugeModes, setGaugeMode, statuslineDedupe, setStatuslineDedupe } from '../lib/statuslinegauges.mjs';
 import { applyTune, undoTune, tuneTarget, UNTUNABLE } from '../lib/tune.mjs';
 import { collectStats } from '../lib/stats.mjs';
+import { renderStats } from '../lib/statsview.mjs';
 import { writeAgentsMd } from '../lib/agentsmd.mjs';
 import { renderLogo, wantColor, TAGLINE } from '../hooks/_astro-brand.mjs';
 import {
@@ -827,6 +828,7 @@ const HELP = `astro-code — lean, multi-developer planning for Claude Code
   ac canon check                      does the local canon match the registry? (per decision; non-zero on drift)
   ac canon stats                      what every agent is handed: size, rough tokens, live vs retired
   ac stats [--since ISO|--session ID] token usage (fresh vs cache) + wall-clock from transcripts
+  ac stats [--by role|phase] [--config-dir d1,d2] [--json]  per run and phase: times, tokens per model and role, verify figures, cost
   ac registry init [--force]          create the orphan registry branch + backfill from roadmaps
   ac registry show                    print the shared numbering registry
   ac registry reconcile [--apply] [--json] [--abandon <n,…>] [--retire <n,…>] [--abandon-fix <id,…>] [--reason "…"] [--renumber-adr <file|id>]…
@@ -4238,27 +4240,21 @@ async function main() {
       // in any repo. Try the .astrocode root, then the cwd.
       const since = typeof flags.since === 'string' ? flags.since : undefined;
       const session = typeof flags.session === 'string' ? flags.session : undefined;
+      const by = flags.by;
+      if (by !== undefined && by !== 'role' && by !== 'phase') die(`--by takes role | phase (got ${by === true ? 'nothing' : by})`);
+      // Phase 61: several Claude config dirs (one per account), comma-separated.
+      if (flags['config-dir'] !== undefined && typeof flags['config-dir'] !== 'string') die('--config-dir needs a directory, or several separated by commas');
+      const configDirs = flags['config-dir']?.split(',').map((d) => d.trim()).filter(Boolean);
       const candidates = [...new Set([findRoot(), process.cwd()].filter(Boolean))];
       let s = null;
       for (const c of candidates) {
-        const x = collectStats(c, { since, session });
+        const x = collectStats(c, { since, session, ...(configDirs ? { configDirs } : {}) });
         if (x.available) { s = x; break; }
         s = s || x;
       }
       if (!s || !s.available) die(`no transcripts found (looked in ${s ? s.dir : 'the project dir'})`);
       if (flags.json) { json(s); return; }
-      const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-      const secs = Math.round(s.wallMs / 1000);
-      const dur = secs >= 3600 ? `${(secs / 3600).toFixed(1)}h` : secs >= 60 ? `${(secs / 60).toFixed(1)}m` : `${secs}s`;
-      console.log(`Transcripts: ${s.files} file(s)${since ? ` since ${since}` : ''}${session ? ` (session ${session})` : ''}`);
-      console.log(`Turns:       ${fmt(s.turns)}`);
-      console.log(`Output:      ${fmt(s.output)} tokens`);
-      console.log(`Fresh input: ${fmt(s.fresh)} tokens  (input ${fmt(s.input)} + cache-creation ${fmt(s.cacheCreate)})`);
-      console.log(`Cache reads: ${fmt(s.cacheRead)} tokens  (cheap — ${(s.cacheHitRatio * 100).toFixed(1)}% cache-hit)`);
-      console.log(`Wall clock:  ${dur}  (first → last message)`);
-      console.log('');
-      console.log('note: whole session history for this project, not astro-code-only.');
-      console.log('      scope one run with --since "<ISO timestamp>" (or --session <id>).');
+      for (const line of renderStats(s, { by, since, session })) console.log(line);
       return;
     }
 
