@@ -1334,6 +1334,49 @@ It produces a **verified** phase at best — human `/astro-accept` still closes 
 
 ---
 
+## Lean workflow mode
+
+Opt-in per project, off by default. It shortens the verify loop and changes nothing in a project that
+has not switched it on. The full flow is stated in one place, `templates/lean.md`.
+
+**Switch it on or off** with the `workflow.mode` key; only the project's own `.astrocode/config.json`
+counts (it is not `lean_execution`):
+
+```
+ac config set workflow.mode lean
+ac config unset workflow.mode
+```
+
+What changes in a lean project:
+
+- **A limit of 2 verifier runs per phase:** one verification and one re-check, with at most one
+  automated remediation between them (`ac verdict remediate <phase>` claims it). It is counted from
+  the committed verdict history, across sessions and hand re-runs. The cheap pass does not count.
+- **Serious label.** A criterion carries `- **Serious:** yes — …` or `- **Serious:** no`; unlabelled
+  means serious. Labels are read as they were before the plan was committed; a verifier can raise one,
+  never lower it.
+- **Open points.** After the re-check, unmet non-serious criteria become tracked fixes and the phase
+  verifies. They block `ac milestone complete` until accepted (`ac fix accept <id>`) or dropped by a
+  human (`ac fix drop <id> --reason "…"`).
+- **Risk level.** `ac phase risk <phase> small|risky` is the human's confirmation (`--agent <name>`
+  records only a proposal). Unset is `risky`. A `small` phase gets targeted tests and one short check
+  instead of the full verify.
+- **One builder** plans and builds; there is no separate plan step.
+- **The full suite runs at milestone close** (`ac milestone verify`), not per phase.
+
+When a serious criterion is still unmet after the re-check the phase waits for the human, who has
+**two exits**: fix it and run `ac verdict reopen <phase> --reason "…"` for one full re-check, or defer
+an `[edge]` criterion with `ac verdict defer <phase> <ids>`.
+
+**Measuring it.** `ac stats` prints wall time, agent time, tokens per model and role, verify figures
+and cost for every recorded run and phase; `ac stats --by role|phase` regroups them and
+`--config-dir d1,d2` reads several Claude config directories. Costs are API-equivalent, from
+Anthropic's public pricing page (https://platform.claude.com/docs/en/about-claude/pricing) as read on
+2026-12-28; the table is printed with every report, and a model with no price is named rather than
+guessed.
+
+---
+
 ## Canon
 
 `CONVENTIONS.md` (rules) + `DECISIONS.md` (append-only ADR log) are shared on the same
