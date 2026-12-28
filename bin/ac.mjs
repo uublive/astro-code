@@ -113,7 +113,7 @@ import { loadRoadmap, addPhase, renderRoadmap, setMilestone, findPhase, setPhase
 import { resolveEffort, DEFAULT_EFFORT } from '../lib/effort.mjs';
 import { gitIdentity, git, isRepo } from '../lib/git.mjs';
 import { claim, readRegistry, registryBranch, markComplete, findNameMatches, initRegistry, claimFix, markFixComplete, repointPhaseClaim, claimDrift, activateMilestone, milestoneClaims, waitingMilestones, renameMilestone } from '../lib/registry.mjs';
-import { addFix, acceptFix, setFixStatus, resolveFix, openFixes, loadFixes, deferredFixes, leanFixes, FIX_STATUSES } from '../lib/fixes.mjs';
+import { addFix, acceptFix, setFixStatus, resolveFix, openFixes, loadFixes, deferredFixes, leanFixes, dropFix, FIX_STATUSES } from '../lib/fixes.mjs';
 import { riskOf, validateRisk } from '../lib/lean.mjs';
 import { deferCriteria } from '../lib/defer.mjs';
 import { runCheapPass } from '../lib/cheappass.mjs';
@@ -341,6 +341,8 @@ const ALLOWED_FLAGS = {
   'fix accept': ['by', 'agent', 'witnessed', 'evidence'],
   // Phase 46 — `--all` lists accepted fixes too; a typo'd flag must not silently list the open ones only.
   'fix list': ['json', 'all'],
+  // Phase 61 — dropping an open point is a human exit; a typo'd flag must not slip past it.
+  'fix drop': ['reason', 'by'],
   // `drop` is the one debt verb that removes something from the list on a human's
   // say-so, so a typo'd flag must not degrade into "dropped with no reason".
   'debt drop': ['reason'],
@@ -709,6 +711,7 @@ const HELP = `astro-code — lean, multi-developer planning for Claude Code
   ac verdict show <phase> [--json]     the latest verdict: unmet ids, deferred ids, flapping flags
   ac verdict defer <phase> <C-id…> [--by name]  a HUMAN defers failed [edge] criteria into tracked fixes (never an agent; core and suite criteria refuse)
   ac phase risk <phase> [small|risky] [--by name | --agent name]  lean projects: read or confirm a phase's risk level (an agent only proposes)
+  ac fix drop <id> --reason "…" [--by name]  lean projects: a HUMAN drops an open point without fixing it
   ac verdict reopen <phase> --reason "…" [--by name]  lean projects: a HUMAN allows one more full verifier run past the limit
   ac verdict remediate <phase> [--json]  lean projects: claim the phase's single automated remediation (after one failed verify)
   ac setup run <name> [--commit <ref>] [--json]  run a declared setup step, or reuse its result for the same commit + command (ac config set setup.steps.<name>)
@@ -929,7 +932,8 @@ async function main() {
             ? `  · by ${f.accepted_by || 'unknown'}${f.accepted_kind === 'agent' ? ' (agent)' : ''}${f.cited_evidence ? ` · cites ${f.cited_evidence}` : ''}`
             : '';
           const from = f.deferred_from ? `  · deferred from ${String(f.deferred_from.phase).match(/^\d+/)?.[0] ?? f.deferred_from.phase} ${f.deferred_from.criterion}` : '';
-          console.log(`  ${f.id}  ${f.status}  ${f.title}${acc}${from}`);
+          const point = f.lean_from ? `  · open point of ${String(f.lean_from.phase).match(/^\d+/)?.[0] ?? f.lean_from.phase} ${f.lean_from.criterion}` : '';
+          console.log(`  ${f.id}  ${f.status}  ${f.title}${acc}${from}${point}`);
         }
         return;
       }
@@ -951,6 +955,13 @@ async function main() {
         return;
       }
 
+      if (sub === 'drop') {
+        // Refused before anything is read, like `verdict defer`: an agent cannot drop an open point.
+        signerFromEnv(flags);
+        if (flags.agent !== undefined || flags.witnessed !== undefined) die('dropping an open point is a human act — an agent cannot drop; the human types `ac fix drop <id> --reason "…"`');
+        checkFlags('fix drop', flags);
+      }
+
       const res = resolveFix(r, pos[1]);
       if (res.ambiguous) {
         const shown = res.ambiguous.slice(0, 5).join(', ');
@@ -965,7 +976,12 @@ async function main() {
       if (sub === 'status') {
         const next = pos[2];
         if (!next) { console.log(fix.status); return; }
-        const updated = await setFixStatus(r, fix.id, next);
+        let updated;
+        // The two lean refusals (accepted on an open point, any change to a dropped fix) read as one line.
+        try { updated = await setFixStatus(r, fix.id, next); } catch (e) {
+          if (!fix.lean_from) throw e;
+          die(e.message);
+        }
         console.log(`✓ ${updated.id} → ${updated.status}`);
         return;
       }
@@ -997,6 +1013,15 @@ async function main() {
         for (const d of await closeDebtFor(r, { kind: 'fix', workRef: fix.id })) {
           console.log(`✓ debt ${d.id} paid`);
         }
+        return;
+      }
+
+      if (sub === 'drop') {
+        let done;
+        const by = typeof flags.by === 'string' ? flags.by : gitIdentity(r).owner;
+        try { done = await dropFix(r, fix.id, { by, reason: typeof flags.reason === 'string' ? flags.reason : '' }); } catch (e) { die(e.message); }
+        markFixComplete({ root: r, id: fix.id });
+        console.log(`✓ dropped ${done.id} by ${by}${done.archived ? ' → archived' : ''}: ${done.drop_reason}`);
         return;
       }
 
