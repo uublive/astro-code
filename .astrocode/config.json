@@ -23,5 +23,8 @@
   "gitflow": {
     "enabled": true,
     "pr": "gh"
+  },
+  "verify": {
+    "targeted_command": "node scripts/test.mjs {files}"
   }
 }
