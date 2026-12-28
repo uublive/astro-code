@@ -51,6 +51,13 @@
       "slug": "60-ac-registry-reconcile-retire-stale",
       "status": "verified",
       "milestone": 16
+    },
+    {
+      "number": 61,
+      "name": "Lean workflow mode (opt-in per project)",
+      "slug": "61-lean-workflow-mode-opt-in-per-project",
+      "status": "pending",
+      "milestone": 16
     }
   ]
 }

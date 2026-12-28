@@ -7,5 +7,6 @@
 - [x] Phase 58 — Tie phases and milestones to a feature branch; the band shows only what belongs to the current branch `complete` · planned
 - [x] Phase 59 — Resource-safe verify and mutation: bounded workers by default, one heavy job per machine, changed lines only, caches cleaned `complete` · planned
 - [ ] Phase 60 — ac registry reconcile: retire stale phase, milestone and fix claims, settle orphans and duplicate ADR claims, dry run by default `verified` · planned
+- [ ] Phase 61 — Lean workflow mode (opt-in per project) `pending`
 
 <!-- generated from roadmap.json — edits here are overwritten; use `ac phase note <phase> "<text>"` -->
