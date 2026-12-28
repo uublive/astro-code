@@ -17,6 +17,7 @@ const cheap = { mode: 'narrowed', stage: 'cheap', criteria: [{ id: 'C3', passed:
 
 test('a FAIL, a re-check, then nothing more: refused by name, state unchanged, even after a commit', async () => {
   const s = await buildLeanScenario();
+  const fail = fullResult(['C1', 'C2']); // serious: the re-check leaves the phase blocked, not open points
   const first = await rec(s, fail);
   assert.deepEqual([first.lean.step, first.lean.state, first.lean.run], ['verify', 'failed', 1]);
   const second = await rec(s, fail);
@@ -32,7 +33,7 @@ test('a FAIL, a re-check, then nothing more: refused by name, state unchanged, e
   const p = await plan(s);
   assert.equal(p.mode, 'refused');
   assert.equal(p.lean.state, 'blocked');
-  assert.deepEqual(p.lean.blocking, ['C3', 'C4']);
+  assert.deepEqual(p.lean.blocking, ['C1', 'C2']);
 });
 
 test('cheap-stage records between the runs do not count', async () => {
