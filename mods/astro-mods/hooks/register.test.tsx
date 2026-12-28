@@ -647,9 +647,9 @@ test('phase-band: a full-width astro-code banner opens the band, with a blank ro
   const ui = await mountBand($)
   const banner = (await ui.findAll({ type: 'Text' })).find((t: any) => /^── ✦ astro-code ─+ M1 ▱+ 0\/4 ──$/.test(t.text))!
   expect(banner.text.length).toEqual(BAND_PROPS.bodyColumns)
-  const outer = (await ui.findAll({ type: 'Box' }))[0]!
-  expect(outer.props.marginTop).toEqual(1)
-  expect(outer.props.marginBottom).toBeUndefined()
+  // found by its margin, not by position: newer Claude Code lists a column of its own before the band's
+  const spaced = (await ui.findAll({ type: 'Box' })).filter((b: any) => b.props.marginTop !== undefined || b.props.marginBottom !== undefined)
+  expect(spaced.map((b: any) => [b.props.marginTop, b.props.marginBottom])).toEqual([[1, undefined]])
   await ui.unmount()
 })
 
