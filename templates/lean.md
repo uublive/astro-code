@@ -21,7 +21,10 @@ phase that touches one of them never ends as `small`. An unset level is `risky`.
 
 ## Run
 
-Used by plan and execute. There is **no separate plan step**: one builder plans and builds.
+Used by plan and execute. There is **no separate plan step**: one builder plans and builds. Never run
+`plan-phase.mjs`, `execute-phase.mjs`, a researcher or a separate planner, for this phase or the next:
+planning ahead does not exist here. Plan and execute are the same run, so when `/astro-plan` has just
+run it, `/astro-execute` does not run it again.
 
 1. Resolve the level with `ac phase risk <n>`. A `small` phase that already has a `CRITERIA.md` runs
    as `risky`; say so in **one line**.
@@ -39,11 +42,12 @@ Used by plan and execute. There is **no separate plan step**: one builder plans 
    - `tests-red` or `check-failed` (small): name what failed and stop for the human.
    - `passed`: one line.
 4. Run `ac phase verify <n>` only when the result's `lean.verifiable` is true (risky), or the short
-   check passed (small).
+   check passed (small). `open-points` is verifiable: it is a verified phase, not a FAIL.
 
 Without the Workflow tool, run the same agents one after another with the Agent tool, or inline,
 **never in parallel**: criteria author (risky, when `CRITERIA.md` is not committed), commit it alone,
-one builder, the stamp check, then verify by hand (risky) or one short check of 2-3 criteria by an
+one builder, the stamp check (every task id of the
+committed `PLAN.md`, not the builder's list), then verify by hand (risky) or one short check of 2-3 criteria by an
 agent that did not build (small).
 
 ## Criteria

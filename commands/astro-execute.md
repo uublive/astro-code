@@ -8,8 +8,8 @@ Execute phase `$ARGUMENTS`.
 
 <!-- lean:start -->
 **Lean project only** (`ac config get workflow.mode` prints `"lean"`; a plain project skips this block). Follow section **Run** of `$(ac path templates)/lean.md`: it replaces
-step 1's PLAN.md check and step 4's fan-out; the other steps stay as written. Report its result in
-**at most three lines**.
+step 1's PLAN.md check, step 4's fan-out and step 5's PASS/FAIL rules, and step 4b never runs (no phase
+is planned ahead); the other steps stay as written. Report its result in **at most three lines**.
 <!-- lean:end -->
 1. Resolve the project root (where `.astrocode/` lives) and the phase slug from
    `ac roadmap list`. Confirm `.astrocode/phases/<slug>/PLAN.md` exists — if not,

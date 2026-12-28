@@ -114,7 +114,7 @@ const BUILD_SCHEMA = {
   properties: { tasks: strings, committed: strings, summary: { type: 'string' } },
   required: ['tasks', 'committed'],
 }
-const AUDIT_SCHEMA = { type: 'object', additionalProperties: false, properties: { missing: strings, note: { type: 'string' } }, required: ['missing'] }
+const AUDIT_SCHEMA = { type: 'object', additionalProperties: false, properties: { tasks: strings, missing: strings, note: { type: 'string' } }, required: ['tasks', 'missing'] }
 const PLAN_SCHEMA = {
   type: 'object',
   additionalProperties: true,
@@ -266,7 +266,8 @@ if (risk === 'risky' && !found.criteriaCommitted) {
 }
 
 // ── Build (one builder, one stamped commit per task) ────────────────────────────
-let audited = todo.filter((t) => !t.no_commit).map((t) => t.id)
+// Ids claimed so far; the audit below reads the full list from the plan itself, never from the builder.
+let claimed = todo.filter((t) => !t.no_commit).map((t) => t.id)
 outcome.tasks = planTasks.map((t) => t.id)
 if (!found.planned || todo.length) {
   phase('Build')
@@ -291,22 +292,31 @@ if (!found.planned || todo.length) {
   )
   if (!found.planned) {
     outcome.tasks = [...new Set([...((built && built.tasks) || []), ...((built && built.committed) || [])])]
-    audited = outcome.tasks
+    claimed = outcome.tasks
     // A builder that returns nothing leaves no id to prove: that is a failure, never a pass.
-    if (!audited.length) return stop('unstamped')
+    if (!claimed.length) return stop('unstamped')
   }
 }
-if (audited.length) {
+{
   const audit = await mechanical(
     `COMPLETENESS AUDIT for phase ${phaseSlug} in ${root}. Purely mechanical — do not fix anything, do not commit.\n` +
-      `For EACH task id below, run exactly:\n  git log --oneline --fixed-strings --grep "(phase ${phaseNum} <id>)"\n` +
-      `Ids: ${JSON.stringify(audited)}\n` +
-      `Return missing=[every id whose grep produced NO output]. An id you cannot prove landed belongs in missing[].`,
+      `1. Read the COMMITTED plan yourself: \`git -C ${root} show HEAD:./.astrocode/phases/${phaseSlug}/PLAN.md\`. ` +
+      `Return tasks=[every task id it defines, except a task it declares \`commits: none\`]; [] when it cannot be read.\n` +
+      `2. For EACH id in tasks, and each of these claimed ids: ${JSON.stringify(claimed)}, run exactly:\n` +
+      `  git log --oneline --fixed-strings --grep "(phase ${phaseNum} <id>)"\n` +
+      `The claimed list may be too short: the plan decides. Return missing=[every id whose grep produced NO ` +
+      `output]. An id you cannot prove landed belongs in missing[].`,
     'stamp-audit', 'Build', AUDIT_SCHEMA,
   )
-  const missing = !audit || !Array.isArray(audit.missing) ? audited : audit.missing.filter((id) => audited.includes(id))
-  outcome.committed = audited.filter((id) => !missing.includes(id))
-  if (missing.length) {
+  // The plan's own list decides, and a reported gap is never dropped. No list means nothing is proven.
+  const planned = (audit && Array.isArray(audit.tasks) && audit.tasks) || []
+  const proven = planned.length > 0 && Array.isArray(audit.missing)
+  const ids = [...new Set([...claimed, ...planned])]
+  const missing = proven ? [...new Set(audit.missing)] : ids
+  outcome.tasks = [...new Set([...outcome.tasks, ...planned])]
+  outcome.committed = ids.filter((id) => !missing.includes(id) && !outcome.skipped.includes(id))
+  if (!proven || missing.length) {
+    if (!missing.length) missing.push('any task: the committed PLAN.md could not be read')
     log(`✖ no stamped commit for ${missing.join(', ')} — the phase is not built`)
     return stop('unstamped', { verdict: { passed: false, summary: `FAIL — no (phase ${phaseNum} tK) commit for ${missing.join(', ')}`, criteria: [] } })
   }

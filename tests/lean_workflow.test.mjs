@@ -10,7 +10,7 @@ const WF = join(dirname(fileURLToPath(import.meta.url)), '..', 'workflows', 'lea
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 const TASKS = ['t1', 't2', 't3', 't4'];
 
-async function run({ args = {}, discover, build, missing = [], plans = [], verifiers = [], records = [], claim = true, moved = true } = {}) {
+async function run({ args = {}, discover, build, planIds = TASKS, missing = [], plans = [], verifiers = [], records = [], claim = true, moved = true } = {}) {
   const calls = [];
   let parallels = 0;
   const pq = [...plans];
@@ -23,7 +23,7 @@ async function run({ args = {}, discover, build, missing = [], plans = [], verif
     if (l === 'lean:discover') return discover ?? { criteriaCommitted: false, planned: false, tasks: [] };
     if (l === 'criteria:commit') return { committed: true };
     if (l === 'lean:build') return build ?? { tasks: TASKS, committed: TASKS, summary: 'ok' };
-    if (l === 'stamp-audit') return { missing };
+    if (l === 'stamp-audit') return { tasks: planIds, missing };
     if (l === 'verify:cheap') return { clean: true, unmet: [], fast: { mode: 'milestone', tests: ['tests/a.test.mjs'], command: 'node --test tests/a.test.mjs', passed: true } };
     if (l === 'verdict:plan') {
       if (pq.length) return pq.shift();
@@ -156,6 +156,33 @@ test('a task with no stamped commit fails the run before any verify', async () =
   assert.equal(result.stoppedReason, 'unstamped');
   assert.equal(result.verdict.passed, false);
   assert.equal(verifiers.length, 0);
+});
+
+test('a builder that lists too few tasks cannot hide one: the plan decides, and a reported gap is never dropped', async () => {
+  for (const listed of [['t1', 't2', 't3'], ['t1', 't2']]) {
+    const short = { tasks: listed, committed: listed, summary: 'all done' };
+    const missing = TASKS.filter((id) => !listed.includes(id));
+    for (const planIds of [TASKS, listed]) {
+      const { by, verifiers, result } = await run({ build: short, planIds, missing });
+      assert.equal(result.stoppedReason, 'unstamped');
+      assert.equal(result.verdict.passed, false);
+      for (const id of missing) assert.match(result.verdict.summary, new RegExp(id));
+      assert.deepEqual(result.committed, listed);
+      assert.equal(verifiers.length, 0);
+      assert.match(by('stamp-audit')[0].prompt, /show HEAD:\.\/\.astrocode\/phases\/61-lean\/PLAN\.md/);
+    }
+  }
+});
+
+test('an unreadable plan proves nothing, and a resumed run whose discovery missed a task is still caught', async () => {
+  const unread = await run({ planIds: [] });
+  assert.equal(unread.result.stoppedReason, 'unstamped');
+  assert.equal(unread.verifiers.length, 0);
+  const discover = { criteriaCommitted: true, planned: true, tasks: ['t1', 't2', 't3'].map((id) => ({ id, title: id, done: true })) };
+  const resumed = await run({ discover, missing: ['t4'] });
+  assert.equal(resumed.by('lean:build').length, 0);
+  assert.equal(resumed.result.stoppedReason, 'unstamped');
+  assert.equal(resumed.verifiers.length, 0);
 });
 
 test('no prompt directs a run of the full suite; builder and verifier name the targeted tests', async () => {

@@ -39,6 +39,15 @@ for (const [name, sha] of Object.entries(BASE)) {
   });
 }
 
+test('a lean execute never plans the next phase ahead', () => {
+  const block = read('astro-execute.md').match(BLOCK)[0].replace(/\s+/g, ' ');
+  assert.match(block, /step 4b never runs/);
+  assert.match(block, /replaces [^;]*step 5's PASS\/FAIL rules/);
+  const spec = readFileSync(join(DIR, '..', 'templates', 'lean.md'), 'utf8').replace(/\s+/g, ' ');
+  assert.match(spec, /Never run `plan-phase\.mjs`, `execute-phase\.mjs`, a researcher or a separate planner, for this phase or the next/);
+  assert.match(spec, /`open-points` is verifiable: it is a verified phase, not a FAIL/);
+});
+
 test('no other command carries a lean marker', () => {
   for (const name of readdirSync(DIR)) {
     if (!(name in BASE)) assert.doesNotMatch(read(name), /lean:(start|end)/, name);

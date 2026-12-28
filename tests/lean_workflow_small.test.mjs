@@ -16,7 +16,7 @@ async function run({ risk = 'small', gate = { ranSuite: true, passed: true, test
     const l = opts.label;
     if (l === 'lean:discover') return { criteriaCommitted: false, planned: false, tasks: [] };
     if (l === 'lean:build') return { tasks: ['t1'], committed: ['t1'] };
-    if (l === 'stamp-audit') return { missing };
+    if (l === 'stamp-audit') return { tasks: ['t1'], missing };
     if (l === 'testgate') return gate;
     if (l === 'lean:check') return check;
     if (l === 'criteria:commit') return { committed: true };
