@@ -31,6 +31,8 @@ Used by plan and execute. There is **no separate plan step**: one builder plans 
 3. Read the result by `stoppedReason`, reporting **at most three lines**:
    - `unstamped`: a task has no stamped commit; name it and stop.
    - `verdict-not-saved`: the verdict was not recorded; give the clerk's note and stop.
+   - `no-plan`, `no-discovery` or `criteria-not-committed`: nothing was verified; say which and stop.
+   - `failed`: the verification failed and no re-check was run; name the unmet criteria and stop.
    - `no-progress`: the remediation committed nothing, so the re-check was not spent; stop.
    - `blocked`: serious criteria are unmet; name them and see **After the limit**.
    - `open-points`: verified with N open points; name each as `<criterion> → <fix id>`.
