@@ -1025,6 +1025,16 @@
       "claimed_at": "2026-12-08T16:49:24.472Z",
       "status": "active",
       "feature_branch": "feature/registry-reconcile"
+    },
+    {
+      "type": "phase",
+      "number": 61,
+      "milestone": 16,
+      "name": "Lean workflow mode (opt-in per project)",
+      "owner": "matteo.alvazzi@gmail.com",
+      "branch": "feature/lean-workflow-mode",
+      "claimed_at": "2026-12-28T16:53:55.223Z",
+      "status": "active"
     }
   ]
 }
