@@ -374,6 +374,13 @@ const unplanned = (p) => {
   return stop('no-plan')
 }
 
+// The clerk may drop the long test list. Only ac's own reason means "no tests"; a lost list is read again from ac by
+// the verifier itself, never relayed. Same text in execute-phase.mjs.
+const LOST_TEST_LIST =
+  `The list of the phase's tests did not reach you; that does NOT mean there are none. Run \`ac suite targeted ` +
+  `${phaseSlug} --json\` once. When its mode is "targeted", the phase's tests are the command it names: run only that exact ` +
+  `command, and only if a criterion's Observe: needs it. Any other mode: run no tests; verify the criteria only.`
+
 const verifyRound = async (plan) => {
   const cheap = await mechanical(
     `CHEAP FIRST PASS for phase ${phaseSlug} in ${root}. Purely mechanical — do not fix, judge or edit anything. ` +
@@ -401,9 +408,11 @@ const verifyRound = async (plan) => {
       (seen.length ? `Already observed failing by \`ac verdict cheap\` (report them failed unless your own evidence shows otherwise): ${seen.join(', ')}.\n` : '') +
       (red ? `The targeted tests are RED (${(cheap.fast.failing || []).join(', ')}).\n` : '') +
       `FAST MODE: never run the full suite, for any criterion or structural check. ` +
-      (tests.length
+      (tests.length && command
         ? `The phase's tests are the targeted set ac computed: \`${command}\` over ${tests.join(', ')}. Run only that command, and only if a criterion's Observe: needs it.`
-        : `ac found no linked tests, so run no tests; verify the criteria only.`) +
+        : cheap && cheap.fast && cheap.fast.reason === 'no linked tests'
+        ? `ac found no linked tests, so run no tests; verify the criteria only.`
+        : LOST_TEST_LIST) +
       ` A suite criterion is left out of your report: ac carries it to the milestone full check.\n\n` +
       `Your job is to PROVE THE WORK IS WRONG. Check ONLY against the phase goal and ${dir}/CRITERIA.md. Do NOT ` +
       `read PLAN.md or SPEC.md; do NOT trust task summaries or commit messages. For EACH criterion you observe, ` +

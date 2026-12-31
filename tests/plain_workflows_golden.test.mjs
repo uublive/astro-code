@@ -7,6 +7,8 @@
 // `git merge-base HEAD main` (extracted with `git archive <sha> | tar -x -C <tmpdir>`, never a checkout):
 //   GOLDEN_WORKFLOWS_DIR=<tmpdir>/workflows GOLDEN_PRINT=1 node --test tests/plain_workflows_golden.test.mjs
 // A change to a constant means the plain workflow changed: it must be deliberate, never a way to get green.
+// Deliberate change, 2026-12-31 (asked for by the owner): the execute constants come from the branch, not the merge base,
+// because a lost test list now names `ac suite targeted` instead of claiming there are no tests. Nothing else moved.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -64,12 +66,12 @@ const SCENARIOS = [
 
 const GOLDEN = {
   'plan': '10485125a9b6c80014b2c4777738dce8a828d2cee4bbf4b5d19bf0e2ca7ac66a',
-  'execute light passing': '880a1c6b863ca99a552f86a692e8a1bd5549847bedc6ef47168f20f3d4bf3b09',
-  'execute light failing': '49056f6d41d0053f88da249c4d1721dbee0c520e272fbd41c065cc741b689bab',
-  'execute standard passing': '880a1c6b863ca99a552f86a692e8a1bd5549847bedc6ef47168f20f3d4bf3b09',
-  'execute standard failing': 'a6a9d1ce5c259774ecaf0be854788da8811aa34041f5dfe051b559486a8ba214',
-  'execute deep passing': 'c1312bab137eb7bf5e39bd2926233b90536e6deb4ef5b80bcc7b00a9a423a872',
-  'execute deep failing': 'b8f4771338bb9de228403a460c4b58ea0e804093c4aea739bd6f600f3175b03e',
+  'execute light passing': '5c51e3f11d056098b92be3e8aff4801b32f465e04c3d7d548cade4c291972fd5',
+  'execute light failing': '607cbf1a0ad2393d612ec6374562653ab0b4ab26de05559e8c2bceca2712adf7',
+  'execute standard passing': '5c51e3f11d056098b92be3e8aff4801b32f465e04c3d7d548cade4c291972fd5',
+  'execute standard failing': '873e358ae2dea0d0ee23f04c6061f2e19b54ca3d2676ba7f4a581919d43043cd',
+  'execute deep passing': 'b604f4fdd11c6f94314aced60563881b9b7cb78238dc2114a673b3e80dc36674',
+  'execute deep failing': 'aa57867b83841760acc00bd4ee0a1a27063ae9ba0f386b50752894efa7a91d64',
 };
 
 for (const [script, name, opts] of SCENARIOS) {

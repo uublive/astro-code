@@ -10,7 +10,7 @@ const WF = join(dirname(fileURLToPath(import.meta.url)), '..', 'workflows', 'lea
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 const TASKS = ['t1', 't2', 't3', 't4'];
 
-async function run({ args = {}, discover, build, planIds = TASKS, missing = [], plans = [], verifiers = [], records = [], claim = true, moved = true } = {}) {
+async function run({ args = {}, discover, build, planIds = TASKS, missing = [], plans = [], verifiers = [], records = [], cheap, claim = true, moved = true } = {}) {
   const calls = [];
   let parallels = 0;
   const pq = [...plans];
@@ -24,7 +24,7 @@ async function run({ args = {}, discover, build, planIds = TASKS, missing = [], 
     if (l === 'criteria:commit') return { committed: true };
     if (l === 'lean:build') return build ?? { tasks: TASKS, committed: TASKS, summary: 'ok' };
     if (l === 'stamp-audit') return { tasks: planIds, missing };
-    if (l === 'verify:cheap') return { clean: true, unmet: [], fast: { mode: 'milestone', tests: ['tests/a.test.mjs'], command: 'node --test tests/a.test.mjs', passed: true } };
+    if (l === 'verify:cheap') return cheap ?? { clean: true, unmet: [], fast: { mode: 'milestone', tests: ['tests/a.test.mjs'], command: 'node --test tests/a.test.mjs', passed: true } };
     if (l === 'verdict:plan') {
       if (pq.length) return pq.shift();
       return n++ === 0
@@ -193,4 +193,15 @@ test('no prompt directs a run of the full suite; builder and verifier name the t
   }
   assert.match(by('lean:build')[0].prompt, /ac suite targeted 61-lean/);
   assert.match(verifiers[0].prompt, /targeted set/);
+});
+
+// Comparison run b4 (2026-12-29): the helper dropped the long test list and lean blocked a phase whose tests were green.
+test('a lost test list sends the verifier to `ac suite targeted`; only ac\'s own reason means no tests', async () => {
+  for (const fast of [undefined, { mode: 'milestone', passed: true, reason: null }, { mode: 'milestone', passed: true, tests: [] }, { mode: 'milestone', passed: true, tests: ['tests/a.test.mjs'] }]) {
+    const { verifiers } = await run({ cheap: { clean: true, unmet: [], fast } });
+    assert.match(verifiers[0].prompt, /ac suite targeted 61-lean --json/, JSON.stringify(fast));
+    assert.doesNotMatch(verifiers[0].prompt, /ac found no linked tests|`undefined`/, JSON.stringify(fast));
+  }
+  const { verifiers } = await run({ cheap: { clean: true, unmet: [], fast: { mode: 'milestone', tests: [], reason: 'no linked tests' } } });
+  assert.match(verifiers[0].prompt, /ac found no linked tests, so run no tests/);
 });

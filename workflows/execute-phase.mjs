@@ -2412,17 +2412,25 @@ let suiteNow = false
 // enters `lastSeen` or the recorded criteria, only the remediation prompt.
 let fastInfo = null
 let targetedRed = null
-const targetedCmd = () => (fastInfo && fastInfo.command ? `\`${fastInfo.command}\`` : 'the targeted command')
+const targetedCmd = () => (fastInfo && fastInfo.command ? `\`${fastInfo.command}\`` : `the command \`ac suite targeted ${phaseSlug} --json\` names, only when its mode is "targeted"`)
+// The clerk may drop the long test list. Only ac's own reason means "no tests"; a lost list is read again from ac by
+// the verifier itself, never relayed. Same text in lean-phase.mjs.
+const LOST_TEST_LIST =
+  `The list of the phase's tests did not reach you; that does NOT mean there are none. Run \`ac suite targeted ` +
+  `${phaseSlug} --json\` once. When its mode is "targeted", the phase's tests are the command it names: run only that exact ` +
+  `command, and only if a criterion's Observe: needs it. Any other mode: run no tests; verify the criteria only.`
 const fastParagraph = () => {
   const carried = Array.isArray(fastInfo.milestone) && fastInfo.milestone.length
     ? ` Suite criterion ${fastInfo.milestone.join(', ')} is left out of your report: ac carries it to the milestone full check.`
     : ''
   const tests = Array.isArray(fastInfo.tests) ? fastInfo.tests : []
   return `FAST MODE (ADR-094): never run the full suite in this verify, for any criterion or structural check. ` +
-    (tests.length
+    (tests.length && fastInfo.command
       ? `The phase's tests are the targeted set \`ac verdict cheap\` computed and ran green on this commit, not your judgement: ` +
         `${targetedCmd()} over ${tests.join(', ')}. Re-run only that exact command, and only if a criterion's Observe: needs it.`
-      : `ac found no linked tests (${fastInfo.reason || 'no linked tests'}), so run no tests; verify the criteria only.`) +
+      : fastInfo.reason === 'no linked tests'
+      ? `ac found no linked tests (no linked tests), so run no tests; verify the criteria only.`
+      : LOST_TEST_LIST) +
     carried + `\n\n`
 }
 const heldParagraph = () => {
