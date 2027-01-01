@@ -87,6 +87,11 @@ about — and to capture the answers so planning is grounded, not guessed.
    unchanged discuss marker, and line 2 is `<!-- astro-challenge: <rounds> rounds -->`
    carrying the real number of rounds the session asked — never folded into line 1, never
    hard-coded. The capture report stays **one line**, as step 4 already requires.
+<!-- lean:start -->
+**Lean project only** (`ac config get workflow.mode` prints `"lean"`; a plain project skips this block). Before you save
+the brief, propose this phase's risk level and record the human's confirmation: follow section
+**Risk level** of `$(ac path templates)/lean.md`. Report the recorded level in **one line**.
+<!-- lean:end -->
 4. **Capture.** Write `.astrocode/phases/<slug>/CONTEXT.md`: the decisions reached,
    the chosen scope, and any open questions/assumptions. Keep it tight — it's the brief
    the planner will obey. CONTEXT.md is a machine-read artifact, not a human message
