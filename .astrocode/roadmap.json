@@ -56,8 +56,12 @@
       "number": 61,
       "name": "Lean workflow mode (opt-in per project)",
       "slug": "61-lean-workflow-mode-opt-in-per-project",
-      "status": "verified",
-      "milestone": 16
+      "status": "complete",
+      "milestone": 16,
+      "accepted_by": "claude",
+      "accepted_kind": "agent",
+      "accepted_at": "2027-01-01T15:43:22.666Z",
+      "cited_evidence": "owner, in chat 2027-01-01: accept 61 and the do a full proper release"
     }
   ]
 }

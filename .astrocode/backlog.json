@@ -135,13 +135,14 @@
       "id": "2026-10-23-ac-stats-by-role-phase-spend-by-agent",
       "title": "`ac stats --by role|phase`: spend by agent role and phase, with a printed per-model weight table",
       "note": "GitHub #154 (@luigi-lauro): https://github.com/uublive/astro-code/issues/154",
-      "status": "linked",
+      "status": "absorbed",
       "captured_at": "2026-10-23T08:46:55.601Z",
       "linked_by": {
         "kind": "phase",
         "ref": "61-lean-workflow-mode-opt-in-per-project"
       },
-      "linked_at": "2026-12-28T17:00:10.177Z"
+      "linked_at": "2026-12-28T17:00:10.177Z",
+      "absorbed_at": "2027-01-01T15:43:22.684Z"
     },
     {
       "id": "2026-10-23-ac-undo-phase-a-forward-revert-of-a",
