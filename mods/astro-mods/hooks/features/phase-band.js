@@ -360,7 +360,7 @@ export async function phaseBandRender($, e, next) {
   return h(Box, { flexDirection: 'column', marginTop: 1 }, titleRule(Text, view, width), ...rows, ...actions)
 }
 
-// `── ✦ astro-code v0.50.0 ⎇ develop ─────── M27 ▰▰▱▱▱ 2/5 ──`, `width` cells wide: the band's banner. The
+// `── ✦ astro-code v0.50.0 ⎇ develop [m:lean] ─────── M27 ▰▰▱▱▱ 2/5 ──`, `width` cells wide: the band's banner. The
 // version is here, so the statusline drops its own while the band draws (renderSegmentParts).
 function titleRule(Text, view, width) {
   const rule = { color: 'claude' }
@@ -372,7 +372,11 @@ function titleRule(Text, view, width) {
   const head = [['── ', rule], ['✦', { color: 'claude', bold: true }], [' astro-code ', { bold: true }],
     ...(view.version ? [[`v${view.version} `, { dimColor: true }]] : []),
     ...(st.branch ? [[`⎇ ${st.branch} `, { color: 'suggestion' }]] : [])]
-  const used = [...head, ...tail].reduce((n, [t]) => n + t.length, 0)
+  const cells = (ps) => ps.reduce((n, [t]) => n + t.length, 0)
+  // the workflow mode goes first when the terminal is narrow: it must not push the milestone meter out
+  const tag = view.mode ? `[m:${view.mode}] ` : ''
+  if (tag && cells([...head, ...tail]) + tag.length < width) head.push([tag, view.mode === 'lean' ? { color: 'success', bold: true } : { dimColor: true }])
+  const used = cells([...head, ...tail])
   const pieces = [...head, ['─'.repeat(Math.max(1, width - used)), rule], ...tail]
   return h(Text, { wrap: 'truncate' }, ...pieces.map(([t, props]) => h(Text, props, t)))
 }

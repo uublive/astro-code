@@ -28,6 +28,11 @@ test('a phase with a serious criterion unmet after the re-check is waiting; afte
   assert.deepEqual(statusJson(s.root, NOW).lean_blocked, [{ number: 1, slug: s.slug, blocking: ['C1'] }]);
 });
 
+test('mode names the workflow the project runs', async () => {
+  assert.equal(statusJson((await buildLeanScenario()).root, NOW).mode, 'lean');
+  assert.equal(statusJson((await buildLeanScenario({ plain: true })).root, NOW).mode, 'standard');
+});
+
 test('a plain project has neither key', async () => {
   const s = await buildLeanScenario({ plain: true });
   await two(s, ['C1', 'C3']);
