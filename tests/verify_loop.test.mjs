@@ -255,3 +255,30 @@ test('a withdrawn PASS on the last remediation cycle says the budget is spent, n
   assert.ok(logs.some((l) => /nothing unmet \(was 1\), but the remediation budget is spent/.test(l)), logs.join('\n'));
   assert.equal(result.verdict.passed, false);
 });
+
+// Fix 2026-11-13-verify-loop-a-withdrawn-carried-pass: the same case as the first test, with the plan naming BOTH ids as
+// the real `ac verdict plan` does. A carried id was not checked; it was not seen failing, so there is nothing to remediate.
+test('a withdrawn carried PASS whose plan names the carried id gets a full verify, not a remediation', async () => {
+  const plan = { mode: 'full', first: [], reason: 'stub', ids: ['C1', 'C2'] };
+  const { result, calls } = await run({
+    plans: [plan, plan],
+    verifiers: [
+      { passed: true, criteriaFound: true, summary: 'ok', mode: 'full', criteria: [item('C1'), item('C2', { status: 'carried' })] },
+      { passed: true, criteriaFound: true, summary: 'ok', mode: 'full', criteria: [item('C1'), item('C2')] },
+    ],
+    records: [{ recorded: true, run: 1, passed: false, failing: [] }, { recorded: true, run: 2, passed: true, failing: [] }],
+  });
+  assert.equal(calls.filter((c) => (c.opts.label || '').startsWith('remediate:')).length, 0);
+  assert.equal(result.verdict.passed, true);
+});
+
+test('an id the saved verdict left unmet stays unmet when the verifier only carries it', async () => {
+  const { calls } = await run({
+    plans: [{ mode: 'narrowed', first: ['C2'], ids: ['C1', 'C2'], saved: { run: 1, commit: 'abcdef1' }, range: 'abcdef1..HEAD', reason: '1 of 2 unmet' }],
+    verifiers: [{ passed: false, criteriaFound: true, summary: 'not checked', mode: 'narrowed', criteria: [item('C1'), { id: 'C2', passed: false, status: 'carried' }] }],
+    records: [{ recorded: true, run: 2, passed: false, failing: [] }],
+  });
+  const rem = calls.filter((c) => (c.opts.label || '').startsWith('remediate:'));
+  assert.equal(rem.length, 1);
+  assert.match(rem[0].prompt, /- C2/);
+});

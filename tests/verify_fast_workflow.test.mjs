@@ -162,3 +162,45 @@ test('(h) a remediation after a lost test list is told how to get the command', 
   const rem = calls.filter((c) => (c.opts.label || '').startsWith('remediate:'));
   assert.match(rem[0].prompt, /ac suite targeted 01-chain --json/);
 });
+
+// Comparison runs a1 and a6 (2026-12-28/31): the verifier is TOLD to leave a suite criterion to the milestone full check,
+// then the coverage guard withdrew its PASS because that id was missing, and a valid phase read FAIL.
+const FAST9 = { clean: true, unmet: [], mode: 'milestone', fast: { mode: 'milestone', tests: ['tests/a.test.mjs'], command: CMD, passed: true, milestone: ['C9'] } };
+const PLAN9 = { mode: 'full', first: [], reason: 'stub', ids: ['C1', 'C2', 'C9'] };
+const SAVED = { recorded: true, run: 1, passed: true, failing: [], carried: 1 };
+const claim = (...criteria) => ({ passed: true, criteriaFound: true, summary: 'ok', mode: 'full', criteria });
+
+test('(i) a PASS that leaves out only the criteria ac put off to the milestone stands', async () => {
+  for (const extra of [[], [{ id: 'C9', passed: false, status: 'carried' }]]) {
+    const { result, calls } = await run({ cheaps: [FAST9], plans: [PLAN9], verifiers: [claim(item('C1'), item('C2'), ...extra)], records: [SAVED] });
+    assert.equal(result.verdict.passed, true, JSON.stringify(extra));
+    assert.equal(result.stoppedReason, 'passed');
+    assert.equal(verifierOf(calls).length, 1);
+    assert.equal(calls.filter((c) => (c.opts.label || '').startsWith('remediate:')).length, 0);
+  }
+});
+
+test('(j) the guard still withdraws a PASS that misses any other criterion, or that ac does not confirm', async () => {
+  const light = { effort: 'light' };
+  const missing = await run({ args: light, cheaps: [FAST9], plans: [PLAN9], verifiers: [claim(item('C1'))], records: [SAVED] });
+  assert.equal(missing.result.verdict.passed, false, 'C2 was never reported');
+  const noList = await run({ args: light, cheaps: [{ ...FAST9, fast: { ...FAST9.fast, milestone: [] } }], plans: [PLAN9], verifiers: [claim(item('C1'), item('C2'))], records: [SAVED] });
+  assert.equal(noList.result.verdict.passed, false, 'ac did not put C9 off');
+  const refused = await run({ args: light, cheaps: [FAST9], plans: [PLAN9], verifiers: [claim(item('C1'), item('C2'))], records: [{ ...SAVED, passed: false, failing: ['C9'] }] });
+  assert.equal(refused.result.verdict.passed, false, 'the record is the code-side word');
+  const failed = await run({ args: light, cheaps: [FAST9], plans: [PLAN9], verifiers: [claim(item('C1'), item('C2'), { id: 'C9', passed: false, status: 'failed' })], records: [{ ...SAVED, passed: false, failing: ['C9'] }] });
+  assert.equal(failed.result.verdict.passed, false, 'a suite criterion seen failing is a failure');
+});
+
+test('(k) after a FAIL only the real unmet id is remediated, never the one put off to the milestone', async () => {
+  const { result, calls } = await run({
+    cheaps: [FAST9, FAST9], plans: [PLAN9, { ...PLAN9, mode: 'narrowed', first: ['C2'], saved: { run: 1, commit: 'abcdef1' }, range: 'abcdef1..HEAD' }], moved: true,
+    verifiers: [{ ...claim(item('C1'), { id: 'C2', passed: false, status: 'failed', command: 'c', output: 'o' }), passed: false }, claim(item('C1'), item('C2'))],
+    records: [{ ...SAVED, passed: false, failing: ['C2'] }, { ...SAVED, run: 2 }],
+  });
+  const rem = calls.filter((c) => (c.opts.label || '').startsWith('remediate:'));
+  assert.equal(rem.length, 1);
+  assert.match(rem[0].prompt, /- C2/);
+  assert.doesNotMatch(rem[0].prompt, /- C9/);
+  assert.equal(result.verdict.passed, true);
+});
