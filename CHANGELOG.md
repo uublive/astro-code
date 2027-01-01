@@ -2,6 +2,11 @@
 
 Release notes in full live on the [GitHub releases page](https://github.com/uublive/astro-code/releases).
 
+## v0.64.0
+
+- New: the phase band's banner shows the project's workflow mode after the branch, `[m:lean]` or `[m:standard]`, and follows a switch at the next turn. `ac status --json` carries it as `mode`
+- Fix: a verify PASS that left a full-suite criterion to the milestone full check, as told, was withdrawn and the phase read FAIL. It now stands. A criterion the verifier only carried gets a full verify instead of a remediation
+
 ## v0.63.0
 
 - New: **lean workflow mode**, opt-in per project and off by default (phase 61, ADR-098). `ac config set workflow.mode lean` switches it on, `ac config unset workflow.mode` off. A project that does not opt in keeps today's workflow. The full flow is in `templates/lean.md`

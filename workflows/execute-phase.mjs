@@ -2721,7 +2721,11 @@ const verifyOnce = async (focusIds = [], expectFirst = null, forceFull = false, 
   // What this run actually covered. A narrowed plan whose verifier did not say otherwise was
   // narrowed — the safe reading, since only a declared full run can pass.
   const mode = v.broad === true && v.mode !== 'narrowed' ? 'full' : (v.mode || (plan.mode === 'narrowed' || plan.mode === 'targeted' ? plan.mode : 'full'))
-  const known = plan.ids.length ? plan.ids : [...seenIds]
+  // ADR-094: a suite criterion ac put off to the milestone full check (`fast.milestone`) is not this run's to observe: the
+  // verifier was told to leave it out, so its absence withdraws nothing and is never remediated. `ac verdict record`
+  // re-checks in code which ids may be put off, and its FAIL still withdraws the PASS below.
+  const putOff = new Set(fastInfo && Array.isArray(fastInfo.milestone) ? fastInfo.milestone : [])
+  const known = (plan.ids.length ? plan.ids : [...seenIds]).filter((id) => !putOff.has(id))
   const byId = new Map(items.map((c) => [c.id, c]))
   // CODE-SIDE COVERAGE GUARD (ADR-031/079): a PASS needs the verifier's word AND a full run AND
   // an independently passed, non-carried item for every known criterion. Prose cannot buy a pass.
@@ -2745,7 +2749,7 @@ const verifyOnce = async (focusIds = [], expectFirst = null, forceFull = false, 
   }
   if (v.passed && mode === 'targeted') {
     if (!floorCovered) withdraw('a floor criterion was not observed in the targeted run')
-  } else if (v.passed && (mode === 'narrowed' || items.some((c) => c.status === 'carried') || !covered)) {
+  } else if (v.passed && (mode === 'narrowed' || items.some((c) => c.status === 'carried' && !putOff.has(c.id)) || !covered)) {
     withdraw('not every criterion was independently checked in a full run')
   }
   v.mode = mode
@@ -2760,9 +2764,12 @@ const verifyOnce = async (focusIds = [], expectFirst = null, forceFull = false, 
     else evidence.set(c.id, { command: c.command, output: c.output })
   }
   // Absence of evidence is failure: a criterion this run should have covered but never reported
-  // (and none ever has) stays unmet, so the comparison cannot shrink by omission.
+  // (and none ever has) stays unmet, so the comparison cannot shrink by omission. One it reported as carried was not
+  // checked, not seen failing: the PASS is withdrawn above and a full verify follows, never a remediation.
+  // An id the saved verdict left unmet (`plan.first`) stays unmet when it is only carried.
+  const carriedNow = new Set(items.filter((c) => c.status === 'carried' && !plan.first.includes(c.id)).map((c) => c.id))
   for (const id of [...plan.first, ...(mode === 'full' ? known : []), ...(mode === 'targeted' ? plan.floor : [])]) {
-    if (!lastSeen.has(id) && !heldNow.includes(id)) lastSeen.set(id, false)
+    if (!lastSeen.has(id) && !heldNow.includes(id) && !putOff.has(id) && !carriedNow.has(id)) lastSeen.set(id, false)
   }
 
   if (v.criteriaFound === false) return v

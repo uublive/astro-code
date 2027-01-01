@@ -42,10 +42,10 @@ export function signature(stats) {
   return stats.map(s => `${s.path}@${s.mtimeMs == null ? '-' : s.mtimeMs}`).sort().join('|')
 }
 
-/** What to stat for freshness: `.astrocode` state files and non-complete phase dirs only. */
+/** What to stat for freshness: `.astrocode` state files (the config too: it holds the workflow mode) and non-complete phase dirs only. */
 export function stalePaths(root, status) {
   const base = `${String(root).replace(/\/+$/, '').replace(/\/\.astrocode$/, '')}/.astrocode`
-  const paths = ['state', 'roadmap', 'debt', 'backlog', 'fixes'].map(f => `${base}/${f}.json`)
+  const paths = ['state', 'roadmap', 'debt', 'backlog', 'fixes', 'config'].map(f => `${base}/${f}.json`)
   for (const p of (status && Array.isArray(status.phases)) ? status.phases : []) {
     if (p && p.status !== 'complete' && p.slug) paths.push(`${base}/phases/${p.slug}`)
   }
@@ -337,7 +337,9 @@ function view(parts, buttons, meter, hint, status, milestone) {
   const m = milestone === undefined ? (status && status.milestone != null ? status.milestone : null) : milestone
   const title = m != null ? `M${m}` : null
   const version = status && typeof status.version === 'string' && status.version ? status.version : null
-  return { lines: parts.map(p => p.map(t => t.text).join('')), parts, buttons, meter, hint, title, version }
+  // an older `ac` sends no mode: no tag, never a guess
+  const mode = status && (status.mode === 'lean' || status.mode === 'standard') ? status.mode : null
+  return { lines: parts.map(p => p.map(t => t.text).join('')), parts, buttons, meter, hint, title, version, mode }
 }
 
 function stateOf(status) {

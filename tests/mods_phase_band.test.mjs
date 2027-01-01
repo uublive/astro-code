@@ -60,7 +60,8 @@ test('stalePaths: state files plus non-complete phase dirs, all inside .astrocod
     assert.ok(paths.includes('/p/.astrocode/phases/40-y'));
     assert.ok(!paths.some(p => p.endsWith('/phases/41-z')));
   }
-  assert.equal(stalePaths('/p', { ...STATUS, phases: undefined }).length, 5);
+  assert.equal(stalePaths('/p', { ...STATUS, phases: undefined }).length, 6);
+  assert.ok(stalePaths('/p', STATUS).includes('/p/.astrocode/config.json'), 'switching the workflow mode refreshes the band');
 });
 
 test('bandView: idle is a ROADMAP row of every phase, next first, at most 3 buttons, deduped', async () => {
@@ -214,6 +215,12 @@ test('bandView: carries astro-code\'s version for the title', async () => {
   const { bandView } = await band();
   assert.equal(bandView({ ...STATUS, version: '0.50.0' }, null, {}).version, '0.50.0');
   assert.equal(bandView(STATUS, null, {}).version, null);
+});
+
+test('bandView: carries the workflow mode, and nothing for an ac that sends none or an unknown one', async () => {
+  const { bandView } = await band();
+  for (const mode of ['lean', 'standard']) assert.equal(bandView({ ...STATUS, mode }, null, {}).mode, mode);
+  for (const mode of [undefined, 'turbo', 3]) assert.equal(bandView({ ...STATUS, mode }, null, {}).mode, null);
 });
 
 test('bandView: the roadmap row is the current milestone without rejected phases; other open milestones get one row', async () => {
