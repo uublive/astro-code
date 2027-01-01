@@ -323,7 +323,8 @@ already state. Optionally, on Claude Code, `ac mods enable blindfold` enforces i
 type. Optionally, on Claude Code, `ac mods enable phase-band` (off by default; headless `-p` and any
 directory outside an astro-code project draw nothing):
 
-- The band, under a full-width `── ✦ astro-code ──── M<n> ▰▰▱▱▱ 3/5 ──` banner:
+- The band, under a full-width `── ✦ astro-code v<x.y.z> ⎇ <branch> [m:standard] ──── M<n> ▰▰▱▱▱ 3/5 ──` banner.
+  `[m:lean]` or `[m:standard]` is the project's workflow mode; a terminal too narrow for it drops the tag. Its rows:
   - `ROADMAP`: by default every phase of the milestone as a chip (see "What the band shows on a
     branch" below for the scoped view), `✓` done, `◉` verified (waiting for your
     accept), `▸` planned, `◌` discussed, `○` to do, `✗` rejected, `⚙` being executed, `✎` being

@@ -653,6 +653,27 @@ test('phase-band: a full-width astro-code banner opens the band, with a blank ro
   await ui.unmount()
 })
 
+test('phase-band: the banner names the workflow mode, follows a switch, and drops the tag before the meter', async ($, on) => {
+  const rig = bandRig(on)
+  rig.out['ac status --json'] = statusWith({ mode: 'standard' })
+  await startBand($)
+  const banner = async (props: any = BAND_PROPS) => {
+    const ui = await mountBand($, props)
+    const text = (await ui.findAll({ type: 'Text' })).find((t: any) => /^── ✦ astro-code /.test(t.text))!.text
+    await ui.unmount()
+    return text
+  }
+  expect(await banner()).toMatch(/^── ✦ astro-code \[m:standard\] ─+ M1 ▱+ 0\/4 ──$/)
+  rig.out['ac status --json'] = statusWith({ mode: 'lean' })
+  rig.version++
+  await $.turn.complete(TURN_DONE)
+  await settle()
+  const text = await banner()
+  expect(text).toMatch(/^── ✦ astro-code \[m:lean\] ─+ M1 ▱+ 0\/4 ──$/)
+  expect(text.length).toEqual(BAND_PROPS.bodyColumns)
+  expect(await banner({ ...BAND_PROPS, bodyColumns: 36 })).toMatch(/^── ✦ astro-code ─+ M1 ▱+ 0\/4 ──$/)
+})
+
 // The RUNNING row: an astro Workflow call starts a run (its result names it), each agent the run
 // starts joins its crew (agent.spawn carries the runId), an agent's turn.complete leaves it, and the
 // run's task notification ends it. Two runs at once: execute 2, plan 3.
