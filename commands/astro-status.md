@@ -31,6 +31,11 @@ Show where the project stands and what to do next.
    line** (each fix id with its phase and criterion) and say it blocks `ac milestone complete`.
    Say nothing when there is no `Deferred:` line.
 
+<!-- lean:start -->
+**Lean project only** (`ac config get workflow.mode` prints `"lean"`; a plain project skips this block). When `ac status` printed an `Open points:`
+line or a `Waiting:` line, repeat each in **one line**; say nothing when neither is printed. See section
+**After the limit** of `$(ac path templates)/lean.md`.
+<!-- lean:end -->
 4. If the active phase just hit a resting point (**verified** or **complete**) and the
    next action starts a new phase, add an optional one-liner: state is on disk, so
    `/clear` before the next phase keeps context lean and loses nothing. Skip this nudge

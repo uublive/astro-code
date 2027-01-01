@@ -2,6 +2,16 @@
 
 Release notes in full live on the [GitHub releases page](https://github.com/uublive/astro-code/releases).
 
+## v0.63.0
+
+- New: **lean workflow mode**, opt-in per project and off by default (phase 61, ADR-098). `ac config set workflow.mode lean` switches it on, `ac config unset workflow.mode` off. A project that does not opt in keeps today's workflow. The full flow is in `templates/lean.md`
+  - One Opus builder plans and builds the phase against criteria written before any plan, then one independent verification. After a FAIL: at most one remediation and one narrow re-check, counted across sessions
+  - Only criteria marked `Serious: yes` (or unmarked) block the phase. Other unmet ones become tracked fixes ("open points"), which block `ac milestone complete` until they are accepted, or dropped by a human with `ac fix drop <id> --reason "…"`
+  - `ac phase risk <phase> small|risky` records the risk level a human confirmed; unset means `risky`. A `small` phase gets its targeted tests and one short check
+  - `ac verdict reopen <phase> --reason "…"` gives a blocked phase one more full check, on a human's word
+- New: `ac stats` reports wall time, agent time, tokens per model, verify runs, the first verify result and an API-equivalent cost for every run and phase, in both modes. `--by role|phase` regroups it, `--config-dir` reads other Claude config folders. Addresses #154
+- Fix, both modes: when the helper agent dropped the phase's test list from its report, the verifier was told the phase had no tests and could fail a phase whose tests were green. Only `ac`'s own "no linked tests" now means none; otherwise the verifier reads the list itself with `ac suite targeted`
+
 ## v0.62.1
 
 - Fleet: Astro Fleet is moving to `world.astrolize.com`. A client whose `~/.astro/fleet.json` points to `fleet.astrolize.com` is moved to `world.astrolize.com` the first time the fleet config is read after the update, keeping its token, colour and queued events. No reconnect is needed

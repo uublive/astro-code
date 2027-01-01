@@ -693,6 +693,36 @@
       "why": "After ac config set heavy.workers 0, ac suite run printed only the adaptive workers line. commands/astro-config.md says invalid values are ignored with a warning.",
       "phase": "59",
       "file": "lib/budget.mjs"
+    },
+    {
+      "id": "2026-12-28-a-commits-none-task-can-stop-a-first",
+      "title": "A 'commits: none' task can stop a first lean build as unstamped",
+      "status": "open",
+      "cost": "small",
+      "found_at": "2026-12-28T21:05:14.613Z",
+      "why": "The builder returns every task id and the audit greps every claimed id, so a task that declares no commit lands in missing[] and the run stops. It fails safe, and a resumed run excludes such tasks.",
+      "phase": "61",
+      "file": "workflows/lean-phase.mjs"
+    },
+    {
+      "id": "2026-12-28-ac-config-set-workflow-mode-accepts",
+      "title": "ac config set workflow.mode accepts invalid values silently",
+      "status": "open",
+      "cost": "small",
+      "found_at": "2026-12-28T21:05:14.845Z",
+      "why": "Setting Lean, on or true exits 0 with no warning and the project stays plain, so a typo looks like a successful opt-in.",
+      "phase": "61",
+      "file": "bin/ac.mjs"
+    },
+    {
+      "id": "2026-12-28-ac-status-suggests-astro-execute-for-a",
+      "title": "ac status suggests /astro-execute for a phase that waits for the human",
+      "status": "open",
+      "cost": "small",
+      "found_at": "2026-12-28T21:05:14.736Z",
+      "why": "On a blocked lean phase, Next: prints /astro-execute 1 while the Waiting line says the human must act. Re-running execute only reaches the spent limit.",
+      "phase": "61",
+      "file": "lib/nextstep.mjs"
     }
   ]
 }

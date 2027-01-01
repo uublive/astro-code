@@ -634,6 +634,13 @@ _2026-12-08 · at d97d43c_
 
 **Rejected:** retiring on a verdict alone; freeing an abandoned number; applying the eligible names while ignoring a mistyped one; closing any non-current milestone with no active claims (it would close one claimed ahead); a second renumber implementation
 
+## ADR-098 — Lean workflow mode is a per-project opt-in with a hard verify limit: one independent verification, one remediation, one narrow re-check per phase; after that only criteria pre-registered as serious block, and every other unmet criterion becomes a tracked fix automatically (amends ADR-079 and ADR-090 for lean projects only; every other project is unchanged)
+_2026-12-28 · at 7f234dc_
+
+**Why:** Matteo, phase 61 discuss (2026-12-28, answers 1A 2A 3A 4A): since 2026-10-28, 268 phases took 1,052 verifier runs and 81% failed the first; after two runs 168 still had a core criterion unmet and only 5 had only edge ones, so core/edge cannot say what is serious. Serious means privacy, money, data loss, security or a broken main feature; it is set in CRITERIA.md before the plan, unlabelled counts as serious, the verifier may raise it but never lower it. The phase is verified with N open points, shown at accept, and the milestone cannot close until each fix is closed or a human drops it. The re-check covers the failed criteria plus what the fix touched and carries the rest, labelled; the full suite at milestone close (ADR-094) is the safety net. The human's opt-in per project is what authorises the automatic recording.
+
+**Rejected:** Stopping for a human to defer each point (most phases would stop); a full re-check after the fix (safer against side effects, slower); tests only for small changes (tests often miss visual mistakes, so a short independent check stays); keeping the separate researchers and planner in lean (one Opus builder plans and builds; the plan-blind criteria author stays, ADR-021); making lean the default before it is compared
+
 ## Not in force
 
 These decisions no longer apply — follow the decision each one names. They are listed so a citation still resolves; the full text is in DECISIONS.md.

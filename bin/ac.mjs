@@ -109,11 +109,12 @@ function noteLocalModel() {
 import { profileReasoning, REASONING_LEVELS, validateReasoning } from '../lib/reasoning.mjs';
 import { loadState, updateState } from '../lib/state.mjs';
 import { checkCitation } from '../lib/util.mjs';
-import { loadRoadmap, addPhase, renderRoadmap, setMilestone, findPhase, setPhaseStatus, rejectPhase, setPhaseEffort, setPhaseNote, setPhaseMilestone, isPhasePlanned } from '../lib/roadmap.mjs';
+import { loadRoadmap, addPhase, renderRoadmap, setMilestone, findPhase, setPhaseStatus, rejectPhase, setPhaseEffort, setPhaseNote, setPhaseMilestone, isPhasePlanned, claimLeanRemediation, addLeanReopen, setPhaseRisk, proposePhaseRisk } from '../lib/roadmap.mjs';
 import { resolveEffort, DEFAULT_EFFORT } from '../lib/effort.mjs';
 import { gitIdentity, git, isRepo } from '../lib/git.mjs';
 import { claim, readRegistry, registryBranch, markComplete, findNameMatches, initRegistry, claimFix, markFixComplete, repointPhaseClaim, claimDrift, activateMilestone, milestoneClaims, waitingMilestones, renameMilestone } from '../lib/registry.mjs';
-import { addFix, acceptFix, setFixStatus, resolveFix, openFixes, loadFixes, deferredFixes, FIX_STATUSES } from '../lib/fixes.mjs';
+import { addFix, acceptFix, setFixStatus, resolveFix, openFixes, loadFixes, deferredFixes, leanFixes, dropFix, FIX_STATUSES } from '../lib/fixes.mjs';
+import { riskOf, validateRisk } from '../lib/lean.mjs';
 import { deferCriteria } from '../lib/defer.mjs';
 import { runCheapPass } from '../lib/cheappass.mjs';
 import { runSetup, listSetup } from '../lib/setupcache.mjs';
@@ -128,7 +129,7 @@ import {
   setBacklogNote, byCapture,
 } from '../lib/backlog.mjs';
 import { runFixturesCheck } from '../lib/fixtures.mjs';
-import { loadConfig, updateConfig, withUserRoleDefaults, setUserRoleDefaults } from '../lib/config.mjs';
+import { loadConfig, updateConfig, withUserRoleDefaults, setUserRoleDefaults, leanMode } from '../lib/config.mjs';
 import {
   canonText, loadCanon, addDecision, canonPull, canonPush, canonDedupe,
   supersedeDecision, retireDecision, amendDecision, canonCheck, canonStats, canonDrift,
@@ -142,7 +143,7 @@ import { renderReconcile } from '../lib/reconcileview.mjs';
 import { stampedTaskIds, planIdCollisions } from '../lib/stamps.mjs';
 import { completeMilestone, belongsToMilestone, plannedMilestones } from '../lib/milestone.mjs';
 import { recordSurprise } from '../lib/surprises.mjs';
-import { planReverify, recordVerdict, verifiedGate, carriedOf, readVerdict, verdictFile } from '../lib/verdict.mjs';
+import { planReverify, recordVerdict, verifiedGate, carriedOf, readVerdict, verdictFile, leanOf, leanCounts } from '../lib/verdict.mjs';
 import { pendingPhases, milestonePhases, fullCheckGate, runFullCheck } from '../lib/fullcheck.mjs';
 import { repairFix, repairReport } from '../lib/repair.mjs';
 import { VERDICTS_FILE, readHistory } from '../lib/verdicthistory.mjs';
@@ -163,6 +164,7 @@ import { readAgentTools, updateAgentTools } from '../lib/agenttools.mjs';
 import { GAUGES, GAUGE_MODES, readGaugeModes, setGaugeMode, statuslineDedupe, setStatuslineDedupe } from '../lib/statuslinegauges.mjs';
 import { applyTune, undoTune, tuneTarget, UNTUNABLE } from '../lib/tune.mjs';
 import { collectStats } from '../lib/stats.mjs';
+import { renderStats } from '../lib/statsview.mjs';
 import { writeAgentsMd } from '../lib/agentsmd.mjs';
 import { renderLogo, wantColor, TAGLINE } from '../hooks/_astro-brand.mjs';
 import {
@@ -258,6 +260,9 @@ const adrLine = (adr) => `✓ wrote ${adr.file} (ADR folder ${adr.dir}, ${adr.so
 // read-only verb (`ac status --verbose`) stays harmless, so it stays permitted —
 // blanket enforcement would break existing invocations for no safety gain.
 const ALLOWED_FLAGS = {
+  // Phase 61 — the lean human exit and the single remediation claim; a typo'd flag must not reopen a phase.
+  'verdict reopen': ['reason', 'by'],
+  'verdict remediate': ['json'],
   // Phase 50 — read-only report; a typo'd flag must not silently print the human form.
   doctor: ['json'],
   // ADR-053 (D1) — `--force` is the only way past a refused pull other than
@@ -293,6 +298,8 @@ const ALLOWED_FLAGS = {
   // ADR-081 — `evidence` is a CITATION of a decision made elsewhere, stored beside the record; it never signs.
   'phase accept': ['by', 'force', 'agent', 'witnessed', 'evidence'],
   'phase show': ['json'],
+  // Phase 61 — a typo'd `--agent` must never fall through to the human-confirmed write.
+  'phase risk': ['by', 'agent'],
   // Phase 45 (ADR-079) — `--force` is the escape from the full-verdict gate, mirroring
   // `phase accept`; a typo'd flag must not silently verify without the gate's say.
   'phase verify': ['force'],
@@ -335,6 +342,8 @@ const ALLOWED_FLAGS = {
   'fix accept': ['by', 'agent', 'witnessed', 'evidence'],
   // Phase 46 — `--all` lists accepted fixes too; a typo'd flag must not silently list the open ones only.
   'fix list': ['json', 'all'],
+  // Phase 61 — dropping an open point is a human exit; a typo'd flag must not slip past it.
+  'fix drop': ['reason', 'by'],
   // `drop` is the one debt verb that removes something from the list on a human's
   // say-so, so a typo'd flag must not degrade into "dropped with no reason".
   'debt drop': ['reason'],
@@ -488,6 +497,21 @@ function checkMilestoneTarget(r, n) {
 
 const root = () => findRoot() || die('no .astrocode/ found — run `ac init` first');
 const json = (obj) => console.log(JSON.stringify(obj, null, 2));
+// Phase 61: `C3 → <fix>, C4 → <fix>`, one spelling for every surface that names open points.
+const openPointList = (points) => points.map((o) => `${o.id} → ${o.fix_id}`).join(', ');
+// Empty in a plain project, so every line and key built from it is absent there.
+const openPointsOf = (r, slug) => (leanMode(r) ? leanFixes(r, { phases: [slug] }).map((f) => ({ id: f.lean_from.criterion, fix_id: f.id })) : []);
+// The extra keys `ac phase show` prints for a lean project.
+function leanShow(r, ph) {
+  const l = leanOf(r, ph.slug);
+  const points = leanFixes(r, { phases: [ph.slug] }).map((f) => ({ id: f.id, criterion: f.lean_from.criterion, title: f.title, status: f.status }));
+  return {
+    risk: riskOf(ph),
+    ...(ph.risk_kind === 'human' ? { risk_confirmed: { level: ph.risk, by: ph.risk_by, at: ph.risk_at } } : {}),
+    ...(l ? { lean: { runs: l.runs, limit: l.limit, state: l.state, blocking: l.blocking, ...(l.state === 'blocked' ? { waits_for: 'human' } : {}) } } : {}),
+    ...(points.length ? { open_points: points } : {}),
+  };
+}
 
 // Phase 22 (P10) — `parseArgs` keeps only the LAST value of a repeated flag, so
 // `--stack a --stack b` would otherwise lose `a`. `--stack`/`--files`/`--work` are
@@ -687,6 +711,10 @@ const HELP = `astro-code — lean, multi-developer planning for Claude Code
   ac verdict history <phase> [--json]  every recorded verdict of the phase, oldest first (VERDICTS.jsonl)
   ac verdict show <phase> [--json]     the latest verdict: unmet ids, deferred ids, flapping flags
   ac verdict defer <phase> <C-id…> [--by name]  a HUMAN defers failed [edge] criteria into tracked fixes (never an agent; core and suite criteria refuse)
+  ac phase risk <phase> [small|risky] [--by name | --agent name]  lean projects: read or confirm a phase's risk level (an agent only proposes)
+  ac fix drop <id> --reason "…" [--by name]  lean projects: a HUMAN drops an open point without fixing it
+  ac verdict reopen <phase> --reason "…" [--by name]  lean projects: a HUMAN allows one more full verifier run past the limit
+  ac verdict remediate <phase> [--json]  lean projects: claim the phase's single automated remediation (after one failed verify)
   ac setup run <name> [--commit <ref>] [--json]  run a declared setup step, or reuse its result for the same commit + command (ac config set setup.steps.<name>)
   ac setup list [--json]               declared setup steps and the cached results (.astrocode/.local/setup-cache)
   ac suite run --command "<cmd>" [--json]   run the project's suite and write a local receipt (exits with the suite's status)
@@ -800,6 +828,7 @@ const HELP = `astro-code — lean, multi-developer planning for Claude Code
   ac canon check                      does the local canon match the registry? (per decision; non-zero on drift)
   ac canon stats                      what every agent is handed: size, rough tokens, live vs retired
   ac stats [--since ISO|--session ID] token usage (fresh vs cache) + wall-clock from transcripts
+  ac stats [--by role|phase] [--config-dir d1,d2] [--json]  per run and phase: times, tokens per model and role, verify figures, cost
   ac registry init [--force]          create the orphan registry branch + backfill from roadmaps
   ac registry show                    print the shared numbering registry
   ac registry reconcile [--apply] [--json] [--abandon <n,…>] [--retire <n,…>] [--abandon-fix <id,…>] [--reason "…"] [--renumber-adr <file|id>]…
@@ -905,7 +934,8 @@ async function main() {
             ? `  · by ${f.accepted_by || 'unknown'}${f.accepted_kind === 'agent' ? ' (agent)' : ''}${f.cited_evidence ? ` · cites ${f.cited_evidence}` : ''}`
             : '';
           const from = f.deferred_from ? `  · deferred from ${String(f.deferred_from.phase).match(/^\d+/)?.[0] ?? f.deferred_from.phase} ${f.deferred_from.criterion}` : '';
-          console.log(`  ${f.id}  ${f.status}  ${f.title}${acc}${from}`);
+          const point = f.lean_from ? `  · open point of ${String(f.lean_from.phase).match(/^\d+/)?.[0] ?? f.lean_from.phase} ${f.lean_from.criterion}` : '';
+          console.log(`  ${f.id}  ${f.status}  ${f.title}${acc}${from}${point}`);
         }
         return;
       }
@@ -927,6 +957,13 @@ async function main() {
         return;
       }
 
+      if (sub === 'drop') {
+        // Refused before anything is read, like `verdict defer`: an agent cannot drop an open point.
+        signerFromEnv(flags);
+        if (flags.agent !== undefined || flags.witnessed !== undefined) die('dropping an open point is a human act — an agent cannot drop; the human types `ac fix drop <id> --reason "…"`');
+        checkFlags('fix drop', flags);
+      }
+
       const res = resolveFix(r, pos[1]);
       if (res.ambiguous) {
         const shown = res.ambiguous.slice(0, 5).join(', ');
@@ -941,7 +978,12 @@ async function main() {
       if (sub === 'status') {
         const next = pos[2];
         if (!next) { console.log(fix.status); return; }
-        const updated = await setFixStatus(r, fix.id, next);
+        let updated;
+        // The two lean refusals (accepted on an open point, any change to a dropped fix) read as one line.
+        try { updated = await setFixStatus(r, fix.id, next); } catch (e) {
+          if (!fix.lean_from) throw e;
+          die(e.message);
+        }
         console.log(`✓ ${updated.id} → ${updated.status}`);
         return;
       }
@@ -973,6 +1015,15 @@ async function main() {
         for (const d of await closeDebtFor(r, { kind: 'fix', workRef: fix.id })) {
           console.log(`✓ debt ${d.id} paid`);
         }
+        return;
+      }
+
+      if (sub === 'drop') {
+        let done;
+        const by = typeof flags.by === 'string' ? flags.by : gitIdentity(r).owner;
+        try { done = await dropFix(r, fix.id, { by, reason: typeof flags.reason === 'string' ? flags.reason : '' }); } catch (e) { die(e.message); }
+        markFixComplete({ root: r, id: fix.id });
+        console.log(`✓ dropped ${done.id} by ${by}${done.archived ? ' → archived' : ''}: ${done.drop_reason}`);
         return;
       }
 
@@ -2123,6 +2174,18 @@ async function main() {
       if (deferred.length) {
         console.log(`Deferred:  ${deferred.map((f) => `${f.id} (${String(f.deferred_from.phase).match(/^\d+/)?.[0] ?? f.deferred_from.phase} ${f.deferred_from.criterion})`).join(', ')}  — \`ac fix list\``);
       }
+      // Phase 61 (lean only): the open points of the lean limit, and each phase waiting for the human.
+      if (leanMode(r)) {
+        const nn = (slug) => String(slug).match(/^\d+/)?.[0] ?? slug;
+        const points = leanFixes(r);
+        if (points.length) {
+          console.log(`Open points: ${points.length} — ${points.map((f) => `${f.id} (${nn(f.lean_from.phase)} ${f.lean_from.criterion})`).join(', ')}  — \`ac fix list\``);
+        }
+        for (const p of loadRoadmap(r).phases.filter((x) => x.status !== 'complete')) {
+          const l = leanOf(r, p.slug);
+          if (l?.state === 'blocked') console.log(`Waiting:   phase ${nn(p.slug)} waits for the human — serious unmet after the lean re-check: ${l.blocking.join(', ') || l.error || 'the targeted tests'}`);
+        }
+      }
       // Same posture as Debt: suppressed at zero, and never throws on a project whose
       // .astrocode/ predates this phase and has no backlog.json at all — openBacklog
       // reads an absent file as a true empty, not a damaged one.
@@ -2616,6 +2679,24 @@ async function main() {
         }
         console.log(phaseContextStatus(r, ph.slug));
         autoTieNote(r, ph.number);
+      } else if (sub === 'risk') {
+        // Phase 61 (C10): the risk level of a lean phase. Only a human write changes the effective level.
+        if (!leanMode(r)) die('`ac phase risk` is for lean projects only — `workflow.mode` is not "lean" here');
+        if (!ph) die('usage: ac phase risk <phase> [small|risky] [--by name | --agent name]');
+        const level = pos[2];
+        if (level === undefined) { checkFlags('phase risk', flags); console.log(riskOf(ph)); return; }
+        signerFromEnv(flags);
+        checkFlags('phase risk', flags);
+        try { validateRisk(level); } catch (e) { die(e.message); }
+        if (flags.agent !== undefined) {
+          if (typeof flags.agent !== 'string' || !flags.agent.trim()) die('phase risk --agent needs a name, e.g. --agent claude');
+          await proposePhaseRisk(r, ph.slug, level, { by: flags.agent });
+          console.log(`• proposed ${level} by agent ${flags.agent} — not confirmed, the phase stays ${riskOf(ph)}`);
+          return;
+        }
+        const by = typeof flags.by === 'string' ? flags.by : gitIdentity(r).owner;
+        await setPhaseRisk(r, ph.slug, level, { by });
+        console.log(`✓ phase ${ph.number} risk → ${level} (confirmed by ${by})`);
       } else if (sub === 'verify') {
         if (!ph) die('usage: ac phase verify <phase> [--force]');
         checkFlags('phase verify', flags);
@@ -2630,6 +2711,8 @@ async function main() {
         // `verified` is the AI verifier's verdict by definition (REQ-006), so by: agent.
         reportFleetOutcome(r, { kind: 'phase_verified', ref: ph.number, title: ph.name, by: 'agent' });
         console.log(`✓ phase ${ph.number} "${ph.name}" → verified (run /astro-accept for UAT to close)`);
+        const points = openPointsOf(r, ph.slug);
+        if (points.length) console.log(`• verified with ${points.length} open points: ${openPointList(points)} — they block milestone close until fixed or dropped`);
       } else if (sub === 'show') {
         // The raw roadmap entry, like `ac fix show` — how a reader sees accepted_kind and
         // accepted_evidence side by side. `--json` is accepted and prints the same.
@@ -2643,7 +2726,10 @@ async function main() {
           .map((f) => ({ id: f.id, title: f.title, status: f.status, criterion: f.deferred_from.criterion }));
         // ADR-094: fast-verified, full check pending; present only when pending.
         const pendingFc = pendingPhases(r, [ph]).length > 0;
-        json({ ...ph, ...(carried.length ? { carried } : {}), ...(deferred.length ? { deferred_fixes: deferred } : {}), ...(pendingFc ? { full_check_pending: true } : {}) });
+        json({
+          ...ph, ...(carried.length ? { carried } : {}), ...(deferred.length ? { deferred_fixes: deferred } : {}), ...(pendingFc ? { full_check_pending: true } : {}),
+          ...(leanMode(r) ? leanShow(r, ph) : {}),
+        });
       } else if (sub === 'accept') {
         if (!ph) die('usage: ac phase accept <phase> [--by name | --agent name | --witnessed composer] [--evidence "<id or URL>"] [--force]');
         checkFlags('phase accept', flags);
@@ -2697,6 +2783,8 @@ async function main() {
         console.log(
           `✓ phase ${ph.number} "${ph.name}" accepted by ${by}${agentSigner ? ' (AGENT — machine-signed, not human UAT)' : ''}${evidence ? WITNESSED_NOTE : ''}${CITES_NOTE(cite)} → complete`,
         );
+        const points = openPointsOf(r, ph.slug);
+        if (points.length) console.log(`• ${points.length} open points stay open: ${openPointList(points)}`);
         // Same drain as `ac fix accept`: debt paid by this phase closes here, on the
         // acceptance, so the register can never claim work is done on a promise.
         for (const d of await closeDebtFor(r, { kind: 'phase', workRef: ph.slug })) {
@@ -2971,12 +3059,17 @@ async function main() {
     case 'verdict': {
       const r = root();
       const sub = pos[0];
-      if (!['plan', 'record', 'history', 'show', 'defer', 'cheap'].includes(sub)) die('usage: ac verdict <plan|record|history|show|defer|cheap> <phase> …');
+      if (!['plan', 'record', 'history', 'show', 'defer', 'cheap', 'reopen', 'remediate'].includes(sub)) die('usage: ac verdict <plan|record|history|show|defer|cheap> <phase> …');
       if (sub === 'defer') {
         // ADR-090/074/033: deferral is a human act. An agent signer (the flag, or the env a witness
         // exports) is refused BEFORE anything is read or written, and no prompt is ever shown.
         signerFromEnv(flags);
         if (flags.agent !== undefined || flags.witnessed !== undefined) die('deferral is a human act — an agent cannot defer (ADR-090); the human types `ac verdict defer <phase> <C-id…>`');
+      }
+      if (sub === 'reopen') {
+        // Lean's human exit (ADR-098): the same rule as deferral, refused before anything is read.
+        signerFromEnv(flags);
+        if (flags.agent !== undefined || flags.witnessed !== undefined) die('a reopen is a human act — an agent cannot reopen; the human types `ac verdict reopen <phase> --reason "…"`');
       }
       checkFlags(`verdict ${sub}`, flags);
       // A stray token (`-full`, a second phase) is refused, never ignored: `-full` silently ran targeted.
@@ -2988,6 +3081,22 @@ async function main() {
       }
       const ph = findPhase(r, pos[1]);
       if (!ph) die(`usage: ac verdict plan <phase> [--full] [--broad-files a,b] [--json] | ac verdict cheap <phase> [--json] | ac verdict record <phase> --result '<json>' | ac verdict history <phase> [--json] | ac verdict show <phase> [--json]`);
+      if (sub === 'reopen' || sub === 'remediate') {
+        if (!leanMode(r)) die(`\`ac verdict ${sub}\` is for lean projects only — \`workflow.mode\` is not "lean" here`);
+        try {
+          const c = leanCounts(r, ph.slug);
+          if (sub === 'remediate') {
+            await claimLeanRemediation(r, ph.slug, { runs: c.runs, firstFailed: c.firstFailed });
+            if (flags.json) json({ claimed: true, phase: ph.slug });
+            else console.log(`✓ phase ${ph.number}: the single remediation is claimed — one re-check follows it`);
+          } else {
+            const by = typeof flags.by === 'string' ? flags.by : gitIdentity(r).owner;
+            await addLeanReopen(r, ph.slug, { reason: typeof flags.reason === 'string' ? flags.reason : '', by, runs: c.runs, limit: c.limit });
+            console.log(`✓ phase ${ph.number} reopened by ${by}: exactly one more full verifier run`);
+          }
+        } catch (e) { die(e.message); }
+        return;
+      }
       if (sub === 'defer') {
         const want = pos.slice(2);
         if (!want.length) die(`name the criteria to defer, e.g. \`ac verdict defer ${ph.number} C2\` — nothing is deferred automatically (see the \`deferrable:\` line of the FAIL)`);
@@ -3001,6 +3110,11 @@ async function main() {
           claimFix({ root: r, id: d.fix_id, name: `deferred: phase ${ph.number} ${d.id}` });
         }
         if (!res.committed) console.log('⚠ written, not committed: commit VERDICT.json and fixes.json');
+        // Lean: deferring the last serious criterion turns the rest into open points (absent otherwise).
+        for (const o of res.open_points ?? []) {
+          console.log(`• open point ${o.id} → fix ${o.fix_id}`);
+          claimFix({ root: r, id: o.fix_id, name: `open point: phase ${ph.number} ${o.id}` });
+        }
         const gate = verifiedGate(r, ph.slug);
         console.log(gate.ok ? `• the phase can now verify — run \`ac phase verify ${ph.number}\`` : `• the phase cannot verify yet: ${gate.reason}`);
         return;
@@ -3031,12 +3145,15 @@ async function main() {
           phase: ph.slug, run: verdict.run, mode: verdict.mode, ...(verdict.stage ? { stage: verdict.stage } : {}),
           passed: line ? line.passed === true : unmet.length === 0, commit: verdict.commit, unmet, held, deferred, flapping,
         };
-        if (flags.json) { json(view); return; }
+        const lean = leanOf(r, ph.slug); // null in a plain project and before the first verifier run
+        if (flags.json) { json(lean ? { ...view, lean, open_points: lean.open_points } : view); return; }
         console.log(`run ${view.run}  ${view.mode}  ${view.passed ? 'PASS' : 'FAIL'}  ${sha7(view.commit)}`);
         console.log(unmet.length ? `unmet: ${unmet.join(', ')}` : 'unmet: none');
         if (held.length) console.log(`held back: ${held.join(', ')} (slow suite, not run)`);
         if (deferred.length) console.log(`deferred: ${deferred.map((d) => `${d.id} → ${d.fix_id}`).join(', ')}`);
         for (const f of flapping) console.log(flappingLine(f));
+        if (lean?.open_points.length) console.log(`open points: ${openPointList(lean.open_points)}`);
+        if (lean?.state === 'blocked') console.log(`blocked — serious unmet: ${lean.blocking.join(', ') || lean.error || 'the targeted tests'} (waits for the human)`);
         return;
       }
       if (sub === 'cheap') {
@@ -3075,7 +3192,16 @@ async function main() {
           if (typeof flags['broad-files'] !== 'string' || !flags['broad-files'].trim()) die('--broad-files needs the changed files that make the fix broad, e.g. --broad-files src/a.mjs,lib/b.mjs');
           broadFiles = flags['broad-files'].split(',').map((x) => x.trim()).filter(Boolean);
         }
-        const plan = planReverify(r, ph.slug, { full: flags.full !== undefined, broadFiles });
+        let plan;
+        try { plan = planReverify(r, ph.slug, { full: flags.full !== undefined, broadFiles }); } catch (e) {
+          if (!leanMode(r)) throw e;
+          die(e.message);
+        }
+        if (plan.mode === 'refused') { // lean only: the limit is reached, nothing was started
+          if (flags.json) json(plan); else console.log(`✖ ${plan.reason}`);
+          process.exitCode = 1;
+          return;
+        }
         if (plan.broad_refused) console.error(`⚠ broad claim refused: ${plan.broad_refused} — the plan stays ${plan.mode}`);
         if (flags.json) json(plan);
         else if (plan.mode === 'narrowed') {
@@ -3083,6 +3209,7 @@ async function main() {
         } else if (plan.mode === 'targeted') {
           console.log(`• targeted: ${plan.reason}: re-check ${plan.floor.join(', ') || 'none'}; carry ${plan.carry.length}`);
         } else console.log(`• full: ${plan.reason}`);
+        if (!flags.json && plan.lean) console.log(`• lean: ${plan.lean.runs} of ${plan.lean.limit} verifier runs made · step ${plan.lean.step} · remediation ${plan.lean.remediation}`);
         if (!flags.json && plan.fast) console.log(`• fast mode: ${plan.fast.tests.length ? `${plan.fast.tests.length} targeted test file(s) (${plan.fast.tests.join(', ')})` : 'no linked tests — no tests run, criteria only'}`);
         // ADR-093: the suite criteria go last, and only after every other criterion passes. One line, only
         // when the saved verdict actually held a suite back.
@@ -3100,6 +3227,16 @@ async function main() {
       for (const f of out.refused ?? []) console.error(`⚠ ${f.id} refused: ${f.reason}`);
       if (out.broad_refused) console.error(`⚠ broad claim refused: ${out.broad_refused} — recorded ${out.mode}`);
       for (const f of out.flapping ?? []) console.error(flappingLine(f));
+      if (out.lean) {
+        const { label_changes = [], lowered = [], label_error, open_points: points = [], state, blocking } = out.lean;
+        if (label_error) console.error(`⚠ ${label_error} — every criterion is treated as serious`);
+        for (const id of label_changes) console.error(`⚠ ${id}: its Serious label changed after the plan was committed — still serious`);
+        for (const id of lowered) console.error(`⚠ ${id}: a verifier cannot lower seriousness — still serious`);
+        if (state === 'open-points') console.error(`• verified with ${points.length} open points: ${openPointList(points)}`);
+        if (state === 'blocked') console.error(`✖ serious unmet after the re-check: ${blocking.join(', ') || 'the targeted tests'} — the phase waits for the human`);
+        // Registry is advisory for a fix, exactly as `ac fix add` treats it (ADR-013).
+        for (const o of points) claimFix({ root: r, id: o.fix_id, name: `open point: ${ph.slug} ${o.id}` });
+      }
       // ADR-094: a fast PASS with no green targeted run on this commit is refused; exit 1 so no caller reads it as a pass.
       if (out.fast_refused) { console.error(`⚠ fast PASS refused: ${out.fast_refused}`); process.exitCode = 1; }
       // A FAIL lists what a HUMAN may defer; code decided (canDefer), nothing here defers or asks.
@@ -4103,27 +4240,21 @@ async function main() {
       // in any repo. Try the .astrocode root, then the cwd.
       const since = typeof flags.since === 'string' ? flags.since : undefined;
       const session = typeof flags.session === 'string' ? flags.session : undefined;
+      const by = flags.by;
+      if (by !== undefined && by !== 'role' && by !== 'phase') die(`--by takes role | phase (got ${by === true ? 'nothing' : by})`);
+      // Phase 61: several Claude config dirs (one per account), comma-separated.
+      if (flags['config-dir'] !== undefined && typeof flags['config-dir'] !== 'string') die('--config-dir needs a directory, or several separated by commas');
+      const configDirs = flags['config-dir']?.split(',').map((d) => d.trim()).filter(Boolean);
       const candidates = [...new Set([findRoot(), process.cwd()].filter(Boolean))];
       let s = null;
       for (const c of candidates) {
-        const x = collectStats(c, { since, session });
+        const x = collectStats(c, { since, session, ...(configDirs ? { configDirs } : {}) });
         if (x.available) { s = x; break; }
         s = s || x;
       }
       if (!s || !s.available) die(`no transcripts found (looked in ${s ? s.dir : 'the project dir'})`);
       if (flags.json) { json(s); return; }
-      const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-      const secs = Math.round(s.wallMs / 1000);
-      const dur = secs >= 3600 ? `${(secs / 3600).toFixed(1)}h` : secs >= 60 ? `${(secs / 60).toFixed(1)}m` : `${secs}s`;
-      console.log(`Transcripts: ${s.files} file(s)${since ? ` since ${since}` : ''}${session ? ` (session ${session})` : ''}`);
-      console.log(`Turns:       ${fmt(s.turns)}`);
-      console.log(`Output:      ${fmt(s.output)} tokens`);
-      console.log(`Fresh input: ${fmt(s.fresh)} tokens  (input ${fmt(s.input)} + cache-creation ${fmt(s.cacheCreate)})`);
-      console.log(`Cache reads: ${fmt(s.cacheRead)} tokens  (cheap — ${(s.cacheHitRatio * 100).toFixed(1)}% cache-hit)`);
-      console.log(`Wall clock:  ${dur}  (first → last message)`);
-      console.log('');
-      console.log('note: whole session history for this project, not astro-code-only.');
-      console.log('      scope one run with --since "<ISO timestamp>" (or --session <id>).');
+      for (const line of renderStats(s, { by, since, session })) console.log(line);
       return;
     }
 

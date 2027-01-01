@@ -137,3 +137,28 @@ test('(c1) cheap pass unavailable (null or note-only): fast mode is assumed, the
     assert.doesNotMatch(v[0].prompt, /Run the full test suite/);
   }
 });
+
+// Comparison run b4 (2026-12-29): the helper returned `fast` without its long `tests`/`command`, and the verifier was
+// told "ac found no linked tests, so run no tests". A lost list is not an empty one: only ac's own reason says "none".
+test('(g) a lost test list sends the verifier to `ac suite targeted`, never to "run no tests"', async () => {
+  const lost = [
+    null,
+    { clean: true, unmet: [], mode: 'milestone' },
+    { clean: true, unmet: [], fast: { mode: 'milestone', passed: true, failing: [], reason: null, milestone: ['C9'] } },
+    { clean: true, unmet: [], fast: { mode: 'milestone', passed: true, tests: [], reason: null } },
+    { clean: true, unmet: [], fast: { mode: 'milestone', passed: true, tests: ['tests/a.test.mjs'] } },
+  ];
+  for (const cheap of lost) {
+    const { calls } = await run({ cheaps: [cheap], verifiers: [{ ...PASS, passed: true, criteria: [item('C1'), item('C9')] }], records: [{ recorded: true, run: 1, passed: true, failing: [] }] });
+    const [v] = verifierOf(calls);
+    assert.match(v.prompt, /ac suite targeted 01-chain --json/, JSON.stringify(cheap));
+    assert.doesNotMatch(v.prompt, /ac found no linked tests/, JSON.stringify(cheap));
+    assert.doesNotMatch(v.prompt, /Run the full test suite/, JSON.stringify(cheap));
+  }
+});
+
+test('(h) a remediation after a lost test list is told how to get the command', async () => {
+  const { calls } = await run({ cheaps: [{ clean: false, unmet: ['C2'], ran: [], fast: { mode: 'milestone', passed: true } }] });
+  const rem = calls.filter((c) => (c.opts.label || '').startsWith('remediate:'));
+  assert.match(rem[0].prompt, /ac suite targeted 01-chain --json/);
+});
