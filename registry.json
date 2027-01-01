@@ -135,7 +135,10 @@
       "owner": "matteo.alvazzi@gmail.com",
       "branch": "main",
       "claimed_at": "2026-08-19T13:07:35.862Z",
-      "status": "active"
+      "status": "complete",
+      "reconciled_at": "2027-01-01T16:50:01.266Z",
+      "reconciled_by": "matteo.alvazzi@gmail.com",
+      "evidence": "no phase claim of this milestone is still active"
     },
     {
       "type": "phase",
@@ -145,7 +148,11 @@
       "owner": "matteo.alvazzi@gmail.com",
       "branch": "main",
       "claimed_at": "2026-08-19T13:08:04.317Z",
-      "status": "active"
+      "status": "complete",
+      "evidence": "archived at .astrocode/milestones/6/phases/11-standardize-kit-command-naming (milestone 6); no VERDICT.json",
+      "archived_milestone": 6,
+      "reconciled_at": "2027-01-01T16:50:01.266Z",
+      "reconciled_by": "matteo.alvazzi@gmail.com"
     },
     {
       "type": "phase",
@@ -155,7 +162,11 @@
       "owner": "matteo.alvazzi@gmail.com",
       "branch": "main",
       "claimed_at": "2026-08-19T13:08:07.910Z",
-      "status": "active"
+      "status": "complete",
+      "evidence": "archived at .astrocode/milestones/6/phases/12-kit-conversion-command-source-to-standard-kit (milestone 6); no VERDICT.json",
+      "archived_milestone": 6,
+      "reconciled_at": "2027-01-01T16:50:01.266Z",
+      "reconciled_by": "matteo.alvazzi@gmail.com"
     },
     {
       "type": "milestone",
@@ -222,7 +233,11 @@
       "owner": "matteo.alvazzi@gmail.com",
       "branch": "main",
       "claimed_at": "2026-09-19T18:56:48.373Z",
-      "status": "active"
+      "status": "complete",
+      "evidence": "archived at .astrocode/milestones/7/phases/16-a-project-is-born-runnable-with-fixtures (milestone 7); no VERDICT.json",
+      "archived_milestone": 7,
+      "reconciled_at": "2027-01-01T16:50:01.266Z",
+      "reconciled_by": "matteo.alvazzi@gmail.com"
     },
     {
       "type": "phase",
@@ -232,7 +247,11 @@
       "owner": "matteo.alvazzi@gmail.com",
       "branch": "main",
       "claimed_at": "2026-09-19T18:56:53.751Z",
-      "status": "active"
+      "status": "complete",
+      "evidence": "archived at .astrocode/milestones/7/phases/17-fixtures-stay-current-as-the-data-model-changes (milestone 7); no VERDICT.json",
+      "archived_milestone": 7,
+      "reconciled_at": "2027-01-01T16:50:01.266Z",
+      "reconciled_by": "matteo.alvazzi@gmail.com"
     },
     {
       "type": "milestone",
@@ -937,7 +956,10 @@
       "owner": "matteo.alvazzi@gmail.com",
       "branch": "develop",
       "claimed_at": "2026-11-09T14:14:38.045Z",
-      "status": "active"
+      "status": "complete",
+      "evidence": "roadmap.json marks phase 56 complete",
+      "reconciled_at": "2027-01-01T16:50:01.266Z",
+      "reconciled_by": "matteo.alvazzi@gmail.com"
     },
     {
       "type": "phase",
@@ -947,7 +969,10 @@
       "owner": "matteo.alvazzi@gmail.com",
       "branch": "develop",
       "claimed_at": "2026-11-13T08:42:29.668Z",
-      "status": "active"
+      "status": "complete",
+      "evidence": "roadmap.json marks phase 57 complete",
+      "reconciled_at": "2027-01-01T16:50:01.266Z",
+      "reconciled_by": "matteo.alvazzi@gmail.com"
     },
     {
       "type": "fix",
@@ -966,7 +991,10 @@
       "owner": "matteo.alvazzi@gmail.com",
       "branch": "develop",
       "claimed_at": "2026-11-13T09:19:40.423Z",
-      "status": "active"
+      "status": "complete",
+      "evidence": "roadmap.json marks phase 58 complete",
+      "reconciled_at": "2027-01-01T16:50:01.266Z",
+      "reconciled_by": "matteo.alvazzi@gmail.com"
     },
     {
       "type": "fix",
@@ -994,8 +1022,11 @@
       "owner": "matteo.alvazzi@gmail.com",
       "branch": "develop",
       "claimed_at": "2026-11-22T22:36:36.747Z",
-      "status": "active",
-      "feature_branch": "feature/m16-59-resource-safe-verify"
+      "status": "complete",
+      "feature_branch": "feature/m16-59-resource-safe-verify",
+      "evidence": "roadmap.json marks phase 59 complete",
+      "reconciled_at": "2027-01-01T16:50:01.266Z",
+      "reconciled_by": "matteo.alvazzi@gmail.com"
     },
     {
       "type": "fix",
@@ -1034,8 +1065,11 @@
       "owner": "matteo.alvazzi@gmail.com",
       "branch": "feature/lean-workflow-mode",
       "claimed_at": "2026-12-28T16:53:55.223Z",
-      "status": "active",
-      "feature_branch": "feature/lean-workflow-mode"
+      "status": "complete",
+      "feature_branch": "feature/lean-workflow-mode",
+      "evidence": "roadmap.json marks phase 61 complete",
+      "reconciled_at": "2027-01-01T16:50:01.266Z",
+      "reconciled_by": "matteo.alvazzi@gmail.com"
     }
   ]
 }
