@@ -2,7 +2,7 @@
 
 Release notes in full live on the [GitHub releases page](https://github.com/uublive/astro-code/releases).
 
-## Unreleased
+## v0.64.0
 
 - New: the phase band's banner shows the project's workflow mode after the branch, `[m:lean]` or `[m:standard]`, and follows a switch at the next turn. `ac status --json` carries it as `mode`
 - Fix: a verify PASS that left a full-suite criterion to the milestone full check, as told, was withdrawn and the phase read FAIL. It now stands. A criterion the verifier only carried gets a full verify instead of a remediation
